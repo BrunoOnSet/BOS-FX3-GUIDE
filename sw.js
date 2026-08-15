@@ -1,10 +1,14 @@
-const CACHE = 'bos-fx3-v1-10';
+const CACHE = 'bos-fx3-v1-12';
 const ASSETS = [
   './',
   './index.html',
-  './styles.css?v=1.10',
-  './app.js?v=1.10',
-  './manifest.webmanifest?v=1.10'
+  './styles.css?v=1.12',
+  './app.js?v=1.12',
+  './manifest.webmanifest?v=1.12',
+  './icon-192.png',
+  './icon-512.png',
+  './apple-touch-icon.png',
+  './favicon-32.png'
 ];
 
 self.addEventListener('install', event => {

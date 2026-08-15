@@ -10,7 +10,7 @@
   --bg:#F3F1EC;--panel:#FFFFFF;--panel2:#ECEBE7;--text:#17191C;--muted:#6E737A;
   --line:#D3D4D1;--accent:#2F5B66;--accent-soft:rgba(47,91,102,.14);
   --header-bg:#EBE7DE;--header-border:#D3CDC2;--field-bg:#FAFAF8;--card-border:#D7D9D6;
-  --chip-text:#586068;--chip-active-bg:#92B8C0;--chip-active-text:#182126;--chip-bg:#E7E7E3;
+  --chip-text:#586068;--chip-active-bg:#92B8C0;--chip-active-text:#17191C;--chip-bg:#E7E7E3;
   --warning:#9a6600;color-scheme:light;
 }
 html,body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Inter","Roboto","Segoe UI",sans-serif}
@@ -56,3 +56,5 @@ body{min-height:100vh;min-height:100dvh;overflow-x:hidden}button,input{font:inhe
 @media(max-width:500px){
   .app-shell{padding-left:12px;padding-right:12px}.topbar{padding:13px 14px 14px}.topbar h1{font-size:24px}.tool-eyebrow{font-size:9px;gap:5px}.eyebrow-mark{width:14px}.mode-btn{padding:7px 9px}.menu-panel{padding:14px}.family-btn{flex-basis:100px;min-height:66px}.crumb-row{align-items:flex-start}.breadcrumb{white-space:normal}.item-sub{white-space:normal}.footer{font-size:9px}
 }
+
+:root[data-theme="light"] .family-btn.active,:root[data-theme="light"] .family-btn.active:hover,:root[data-theme="light"] .family-btn.active:focus-visible{color:#17191C}

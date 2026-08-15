@@ -1,13 +1,11 @@
-BRUNO ONSET — FX3 GUIDE V1.9
+BRUNO ONSET — FX3 GUIDE V1.11
 
-Correctif principal : mise à jour du cache mobile / PWA.
-- Cache versionné v1.4
-- Suppression automatique des anciens caches
-- Activation immédiate du nouveau service worker
-- Réseau prioritaire pour charger la version la plus récente
-- Cache-busting des fichiers CSS/JS/manifest
-- Fonctionnement hors-ligne conservé grâce au cache de secours
+V1.11 — Icône d’application BOS FX3 intégrée.
+- Icône basée sur la famille graphique EXPO/DOF : fond bleu de référence #277687.
+- BOS différencié dans une bulle blanche, lettres bleues.
+- Livre ouvert simplifié au centre.
+- FX3 seul en bas, sans répétition « Guide ».
+- Icônes PWA 192/512 + Apple Touch Icon + favicon.
+- Manifest et service worker mis à jour pour distribuer la nouvelle icône.
 
-Mode LIGHT par défaut conservé, bleu BOS #2F5B66 conservé.
-
-V1.9 — DA : header en bulle, lettres B/O/S de BRUNO ONSET en bleu BOS, onglet famille actif rempli en bleu BOS.
+La navigation et le contenu de la V1.10 sont inchangés.
