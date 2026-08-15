@@ -1,10 +1,10 @@
-const CACHE = 'bos-fx3-v1-12';
+const CACHE = 'bos-fx3-v1-13';
 const ASSETS = [
   './',
   './index.html',
-  './styles.css?v=1.12',
-  './app.js?v=1.12',
-  './manifest.webmanifest?v=1.12',
+  './styles.css?v=1.13',
+  './app.js?v=1.13',
+  './manifest.webmanifest?v=1.13',
   './icon-192.png',
   './icon-512.png',
   './apple-touch-icon.png',
