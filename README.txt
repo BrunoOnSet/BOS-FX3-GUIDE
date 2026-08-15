@@ -1,4 +1,4 @@
-BRUNO ONSET — FX3 GUIDE V1.7
+BRUNO ONSET — FX3 GUIDE V1.9
 
 Correctif principal : mise à jour du cache mobile / PWA.
 - Cache versionné v1.4
@@ -10,4 +10,4 @@ Correctif principal : mise à jour du cache mobile / PWA.
 
 Mode LIGHT par défaut conservé, bleu BOS #2F5B66 conservé.
 
-V1.7 — DA : header en bulle, lettres B/O/S de BRUNO ONSET en bleu BOS, onglet famille actif rempli en bleu BOS.
+V1.9 — DA : header en bulle, lettres B/O/S de BRUNO ONSET en bleu BOS, onglet famille actif rempli en bleu BOS.
