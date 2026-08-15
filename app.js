@@ -421,9 +421,9 @@ themeToggle.addEventListener('click', () => setTheme(document.documentElement.da
 function setTheme(theme) {
   document.documentElement.dataset.theme = theme;
   localStorage.setItem('bos-fx3-theme', theme);
-  themeToggle.textContent = theme === 'light' ? 'LIGHT' : 'DARK';
+  themeToggle.textContent = theme === 'light' ? 'DARK' : 'LIGHT';
   const metaTheme = document.querySelector('meta[name="theme-color"]');
-  if (metaTheme) metaTheme.setAttribute('content', theme === 'light' ? '#f3f5f7' : '#0b0d10');
+  if (metaTheme) metaTheme.setAttribute('content', theme === 'light' ? '#F3F1EC' : '#0B0C0E');
 }
 
 renderMenu();
