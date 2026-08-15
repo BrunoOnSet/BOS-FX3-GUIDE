@@ -415,12 +415,12 @@ clearSearch.addEventListener('click', () => { searchInput.value = ''; exitSearch
 document.querySelector('[data-action="home"]').addEventListener('click', goHome);
 document.querySelector('[data-action="home"]').addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') goHome(); });
 
-const savedTheme = localStorage.getItem('bos-fx3-theme-v11') || 'light';
+const savedTheme = localStorage.getItem('bos-fx3-theme') || 'light';
 setTheme(savedTheme);
 themeToggle.addEventListener('click', () => setTheme(document.documentElement.dataset.theme === 'light' ? 'dark' : 'light'));
 function setTheme(theme) {
   document.documentElement.dataset.theme = theme;
-  localStorage.setItem('bos-fx3-theme-v11', theme);
+  localStorage.setItem('bos-fx3-theme', theme);
   themeToggle.textContent = theme === 'light' ? 'LIGHT' : 'DARK';
   const metaTheme = document.querySelector('meta[name="theme-color"]');
   if (metaTheme) metaTheme.setAttribute('content', theme === 'light' ? '#f3f5f7' : '#0b0d10');
@@ -429,5 +429,7 @@ function setTheme(theme) {
 renderMenu();
 
 if ('serviceWorker' in navigator && location.protocol !== 'file:') {
-  navigator.serviceWorker.register('./sw.js').catch(() => {});
+  navigator.serviceWorker.register('./sw.js', { updateViaCache: 'none' })
+    .then(reg => reg.update())
+    .catch(() => {});
 }

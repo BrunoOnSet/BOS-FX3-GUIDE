@@ -1,5 +1,53 @@
-const CACHE = 'bos-fx3-v1-1';
-const ASSETS = ['./', './index.html', './styles.css', './app.js', './manifest.webmanifest'];
-self.addEventListener('install', event => event.waitUntil(caches.open(CACHE).then(c => c.addAll(ASSETS))));
-self.addEventListener('activate', event => event.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(k => k !== CACHE).map(k => caches.delete(k))))));
-self.addEventListener('fetch', event => event.respondWith(caches.match(event.request).then(r => r || fetch(event.request))));
+const CACHE = 'bos-fx3-v1-3';
+const ASSETS = [
+  './',
+  './index.html',
+  './styles.css?v=1.3',
+  './app.js?v=1.3',
+  './manifest.webmanifest?v=1.3'
+];
+
+self.addEventListener('install', event => {
+  self.skipWaiting();
+  event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(ASSETS)));
+});
+
+self.addEventListener('activate', event => {
+  event.waitUntil((async () => {
+    const keys = await caches.keys();
+    await Promise.all(keys.filter(key => key !== CACHE).map(key => caches.delete(key)));
+    await self.clients.claim();
+  })());
+});
+
+self.addEventListener('fetch', event => {
+  const request = event.request;
+  if (request.method !== 'GET') return;
+
+  // HTML/navigation: always prefer the newest network version.
+  if (request.mode === 'navigate') {
+    event.respondWith((async () => {
+      try {
+        const fresh = await fetch(request, { cache: 'no-store' });
+        const cache = await caches.open(CACHE);
+        cache.put('./index.html', fresh.clone());
+        return fresh;
+      } catch (_) {
+        return (await caches.match('./index.html')) || (await caches.match('./'));
+      }
+    })());
+    return;
+  }
+
+  // App assets: network first, cached copy only when offline.
+  event.respondWith((async () => {
+    try {
+      const fresh = await fetch(request, { cache: 'no-store' });
+      const cache = await caches.open(CACHE);
+      cache.put(request, fresh.clone());
+      return fresh;
+    } catch (_) {
+      return (await caches.match(request)) || Response.error();
+    }
+  })());
+});
