@@ -21,7 +21,7 @@ body{min-height:100vh;min-height:100dvh;overflow-x:hidden}button,input{font:inhe
 .topbar{background:var(--header-bg);border:1px solid var(--header-border);border-radius:22px;padding:14px 16px 15px;margin-bottom:14px}
 .top-inner{width:100%;display:flex;align-items:flex-start;justify-content:space-between;gap:14px}.top-title{min-width:0;cursor:pointer}
 .tool-eyebrow{display:flex;align-items:center;gap:7px;font-size:11px;letter-spacing:.12em;font-weight:850;white-space:nowrap}
-.eyebrow-mark{width:18px;height:2px;background:var(--accent);display:inline-block;border-radius:2px;flex:0 0 auto}.eyebrow-brand{font-weight:900;color:var(--text)}.bos-letter{color:var(--accent)}
+.eyebrow-logo{display:inline-flex;align-items:center;justify-content:center;min-width:40px;height:24px;padding:0 9px;border-radius:999px;background:var(--panel);border:1px solid var(--line);color:var(--accent);font-size:11px;font-weight:900;letter-spacing:.04em;line-height:1;flex:0 0 auto}.eyebrow-brand{font-weight:900;color:var(--text)}.bos-letter{color:var(--accent)}
 .topbar h1{font-size:27px;line-height:1.05;margin:10px 0 0;letter-spacing:-.03em}.mode-btn,.firmware-pill,.utility-note{border:1px solid var(--line);background:var(--panel);color:var(--text);border-radius:999px;padding:7px 10px;font-size:9px;letter-spacing:.12em;font-weight:900;white-space:nowrap}
 .mode-btn:hover{border-color:var(--accent)}.utility-row{display:flex;align-items:center;gap:7px;margin:-1px 0 14px;padding:0 2px}.utility-note{background:transparent;color:var(--muted)}
 
@@ -54,7 +54,7 @@ body{min-height:100vh;min-height:100dvh;overflow-x:hidden}button,input{font:inhe
   .app-shell{max-width:620px}.family-rail{display:flex;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-inline:contain;scroll-snap-type:x proximity;padding-bottom:2px}.family-rail::-webkit-scrollbar{display:none}.family-btn{flex:0 0 118px;scroll-snap-align:start}.info-empty,.info-content{padding:18px}
 }
 @media(max-width:500px){
-  .app-shell{padding-left:12px;padding-right:12px}.topbar{padding:13px 14px 14px}.topbar h1{font-size:24px}.tool-eyebrow{font-size:9px;gap:5px}.eyebrow-mark{width:14px}.mode-btn{padding:7px 9px}.menu-panel{padding:14px}.family-btn{flex-basis:100px;min-height:66px}.crumb-row{align-items:flex-start}.breadcrumb{white-space:normal}.item-sub{white-space:normal}.footer{font-size:9px}
+  .app-shell{padding-left:12px;padding-right:12px}.topbar{padding:13px 14px 14px}.topbar h1{font-size:24px}.tool-eyebrow{font-size:9px;gap:5px}.eyebrow-logo{min-width:34px;height:20px;padding:0 7px;font-size:9px}.mode-btn{padding:7px 9px}.menu-panel{padding:14px}.family-btn{flex-basis:100px;min-height:66px}.crumb-row{align-items:flex-start}.breadcrumb{white-space:normal}.item-sub{white-space:normal}.footer{font-size:9px}
 }
 
 :root[data-theme="light"] .family-btn.active,:root[data-theme="light"] .family-btn.active:hover,:root[data-theme="light"] .family-btn.active:focus-visible{color:#FFFFFF}

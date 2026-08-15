@@ -289,7 +289,7 @@ function resetInfo() {
     <div class="info-kicker">BOS GUIDE</div>
     <h2>À quoi sert ce réglage ?</h2>
     <p>Sélectionne un élément du menu. L'explication apparaît ici avec son chemin, ses options et, quand c'est utile, un conseil de tournage.</p>
-    <div class="info-note">V1.13 · Mode vidéo · contenu volontairement ciblé sur les réglages les plus utiles au plateau.</div>
+    <div class="info-note">V1.14 · Mode vidéo · contenu volontairement ciblé sur les réglages les plus utiles au plateau.</div>
   </div>`;
 }
 
