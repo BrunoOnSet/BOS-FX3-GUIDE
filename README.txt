@@ -1,4 +1,4 @@
-BRUNO ONSET — FX3 GUIDE V1
+BRUNO ONSET — FX3 GUIDE V1.1
 
 Prototype statique, sans dépendance ni build.
 
@@ -6,13 +6,16 @@ TEST RAPIDE
 - Ouvrir index.html dans un navigateur pour tester l'interface.
 - Pour tester l'installation PWA / le cache hors-ligne, servir le dossier via HTTPS ou un serveur local.
 
-CONTENU V1
+CONTENU V1.1
 - Mode Movie uniquement
 - Menu anglais, explications françaises
 - Recherche plein texte
 - Navigation tab > group > setting
 - BOS Tips
-- Dark / Light avec préférence mémorisée
+- Light par défaut + Dark / Light avec préférence mémorisée
+- Rail d’icônes des familles de menu
+- Fil d’Ariane renforcé et visible
+- Arborescence Recording Media corrigée avec Rec. Media Settings
 - Responsive mobile / desktop
 - Sous-ensemble de réglages FX3 utiles au plateau
 

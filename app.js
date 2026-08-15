@@ -55,10 +55,14 @@ const MENU = [
             'Initialise la carte mémoire pour la caméra. Le formatage supprime les fichiers présents sur la carte.', [],
             'Sur un tournage important : vérifie deux fois le slot sélectionné avant de formater.',
             'Action destructive : sauvegarde les rushes avant formatage.'),
-          setting('recording-media', 'Recording Media', 'Choix du slot d’enregistrement.', 'Shooting → Media → Rec. Media Settings → Recording Media',
-            'Détermine le support utilisé pour les images enregistrées et la stratégie entre les deux slots.',
-            [['Slot 1', 'Enregistrement sur la carte du slot 1.'], ['Slot 2', 'Enregistrement sur la carte du slot 2.'], ['Auto Switch Media', 'Peut basculer automatiquement vers l’autre carte selon la configuration.']],
-            'Si tu utilises les deux slots, définis clairement avant le tournage si tu veux continuité, séparation ou sécurité.'),
+          {
+            id: 'rec-media-settings', title: 'Rec. Media Settings', subtitle: 'Support utilisé pour l’enregistrement', children: [
+              setting('recording-media', 'Recording Media', 'Choix du slot d’enregistrement.', 'Shooting → Media → Rec. Media Settings → Recording Media',
+                'Détermine le support utilisé pour les images enregistrées et la stratégie entre les deux slots.',
+                [['Slot 1', 'Enregistrement sur la carte du slot 1.'], ['Slot 2', 'Enregistrement sur la carte du slot 2.'], ['Auto Switch Media', 'Peut basculer automatiquement vers l’autre carte selon la configuration.']],
+                'Si tu utilises les deux slots, définis clairement avant le tournage si tu veux continuité, séparation ou sécurité.')
+            ]
+          },
           setting('display-media-info', 'Display Media Info.', 'Temps restant et capacité des cartes.', 'Shooting → Media → Display Media Info.',
             'Affiche les informations de support et le temps d’enregistrement restant estimé.', [],
             'Pour une estimation avant le tournage, MEDIA reste plus pratique ; ici tu contrôles la situation réelle dans la caméra.'),
@@ -201,7 +205,7 @@ function setting(id, title, subtitle, path, description, options = [], tip = '',
   return { id, title, subtitle, path, description, options, tip, warning, type: 'setting' };
 }
 
-const state = { stack: [], selected: null };
+const state = { stack: [MENU[0]], selected: null };
 const menuList = document.querySelector('#menuList');
 const searchResults = document.querySelector('#searchResults');
 const menuHeader = document.querySelector('#menuHeader');
@@ -211,6 +215,36 @@ const infoPanel = document.querySelector('#infoPanel');
 const searchInput = document.querySelector('#searchInput');
 const clearSearch = document.querySelector('#clearSearch');
 const themeToggle = document.querySelector('#themeToggle');
+const familyRail = document.querySelector('#familyRail');
+
+const FAMILY_ICONS = {
+  main: `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M7 4v6M4 17h16M17 14v6"/></svg>`,
+  shooting: `<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="6" width="14" height="12" rx="2"/><path d="m17.5 10 3-2v8l-3-2z"/><circle cx="10.5" cy="12" r="2.7"/></svg>`,
+  'exposure-color': `<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9 7 7M17 17l2.1 2.1M19.1 4.9 17 7M7 17l-2.1 2.1"/></svg>`,
+  focus: `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H4a1 1 0 0 0-1 1v4M16 3h4a1 1 0 0 1 1 1v4M8 21H4a1 1 0 0 1-1-1v-4M16 21h4a1 1 0 0 0 1-1v-4"/><circle cx="12" cy="12" r="3.5"/></svg>`,
+  setup: `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8Z"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.88l.06.06-2.83 2.83-.06-.06A1.7 1.7 0 0 0 15 19.4a1.7 1.7 0 0 0-1 .6 1.7 1.7 0 0 0-.4 1.1V21h-4v-.1A1.7 1.7 0 0 0 8.6 19.4a1.7 1.7 0 0 0-1.88.34l-.06.06-2.83-2.83.06-.06A1.7 1.7 0 0 0 4.2 15a1.7 1.7 0 0 0-.6-1 1.7 1.7 0 0 0-1.1-.4H2.4v-4h.1A1.7 1.7 0 0 0 4.2 8.6a1.7 1.7 0 0 0-.34-1.88l-.06-.06 2.83-2.83.06.06A1.7 1.7 0 0 0 8.6 4.2a1.7 1.7 0 0 0 1-.6 1.7 1.7 0 0 0 .4-1.1V2.4h4v.1a1.7 1.7 0 0 0 1 1.7 1.7 1.7 0 0 0 1.88-.34l.06-.06 2.83 2.83-.06.06A1.7 1.7 0 0 0 19.4 8.6a1.7 1.7 0 0 0 .6 1 1.7 1.7 0 0 0 1.1.4h.1v4h-.1a1.7 1.7 0 0 0-1.7 1Z"/></svg>`
+};
+
+function renderFamilyRail() {
+  const activeTop = state.stack[0]?.id || null;
+  familyRail.innerHTML = '';
+  MENU.forEach(item => {
+    const btn = document.createElement('button');
+    btn.className = 'family-btn' + (activeTop === item.id ? ' active' : '');
+    btn.title = item.title;
+    btn.setAttribute('aria-label', item.title);
+    btn.innerHTML = `<span class="family-icon">${FAMILY_ICONS[item.id] || FAMILY_ICONS.main}</span><span class="family-label">${item.title}</span>`;
+    btn.addEventListener('click', () => {
+      state.stack = [item];
+      state.selected = null;
+      searchInput.value = '';
+      exitSearch();
+      renderMenu();
+      resetInfo();
+    });
+    familyRail.appendChild(btn);
+  });
+}
 
 function currentItems() {
   if (!state.stack.length) return MENU;
@@ -218,6 +252,7 @@ function currentItems() {
 }
 
 function renderMenu() {
+  renderFamilyRail();
   const items = currentItems();
   menuList.innerHTML = '';
   items.forEach((item, i) => {
@@ -235,9 +270,9 @@ function renderMenu() {
     menuList.appendChild(btn);
   });
 
-  const path = ['FX3 · MOVIE', ...state.stack.map(x => x.title)];
-  breadcrumb.textContent = path.join(' / ');
-  backBtn.disabled = state.stack.length === 0;
+  const path = state.stack.map(x => x.title);
+  breadcrumb.textContent = path.length ? path.join('  /  ') + (state.selected ? `  /  ${state.selected.title}` : '  /') : 'FX3 · MOVIE';
+  backBtn.disabled = state.stack.length <= 1;
   const active = state.stack[state.stack.length - 1];
   if (active) {
     menuHeader.innerHTML = `<div class="eyebrow">${state.stack.length === 1 ? 'MENU TAB' : 'MENU GROUP'}</div><h1>${active.title}</h1><p>${active.subtitle || 'Sélectionne un élément pour continuer.'}</p>`;
@@ -287,12 +322,12 @@ function resetInfo() {
     <div class="info-kicker">BOS GUIDE</div>
     <h2>À quoi sert ce réglage ?</h2>
     <p>Sélectionne un élément du menu. L'explication apparaît ici avec son chemin, ses options et, quand c'est utile, un conseil de tournage.</p>
-    <div class="info-note">V1 · Mode vidéo · contenu volontairement ciblé sur les réglages les plus utiles au plateau.</div>
+    <div class="info-note">V1.1 · Mode vidéo · contenu volontairement ciblé sur les réglages les plus utiles au plateau.</div>
   </div>`;
 }
 
 function goBack() {
-  if (!state.stack.length) return;
+  if (state.stack.length <= 1) return;
   state.stack.pop();
   state.selected = null;
   renderMenu();
@@ -300,7 +335,7 @@ function goBack() {
 }
 
 function goHome() {
-  state.stack = [];
+  state.stack = [MENU[0]];
   state.selected = null;
   searchInput.value = '';
   exitSearch();
@@ -380,13 +415,15 @@ clearSearch.addEventListener('click', () => { searchInput.value = ''; exitSearch
 document.querySelector('[data-action="home"]').addEventListener('click', goHome);
 document.querySelector('[data-action="home"]').addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') goHome(); });
 
-const savedTheme = localStorage.getItem('bos-theme') || 'dark';
+const savedTheme = localStorage.getItem('bos-fx3-theme-v11') || 'light';
 setTheme(savedTheme);
 themeToggle.addEventListener('click', () => setTheme(document.documentElement.dataset.theme === 'light' ? 'dark' : 'light'));
 function setTheme(theme) {
   document.documentElement.dataset.theme = theme;
-  localStorage.setItem('bos-theme', theme);
+  localStorage.setItem('bos-fx3-theme-v11', theme);
   themeToggle.textContent = theme === 'light' ? 'LIGHT' : 'DARK';
+  const metaTheme = document.querySelector('meta[name="theme-color"]');
+  if (metaTheme) metaTheme.setAttribute('content', theme === 'light' ? '#f3f5f7' : '#0b0d10');
 }
 
 renderMenu();
