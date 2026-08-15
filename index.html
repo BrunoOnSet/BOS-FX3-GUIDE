@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#0b0d10" />
+  <title>Bruno OnSet — FX3 Guide</title>
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand" role="button" tabindex="0" data-action="home" aria-label="Retour à l'accueil">
+        <div class="brand-mark">BOS</div>
+        <div>
+          <div class="brand-name">BRUNO ONSET</div>
+          <div class="brand-sub">FX3 MENU GUIDE</div>
+        </div>
+      </div>
+      <div class="top-actions">
+        <span class="firmware-pill">FX3 · FW 7.02</span>
+        <button class="mode-btn" id="themeToggle" aria-label="Changer le thème">DARK</button>
+      </div>
+    </header>
+
+    <main class="workspace">
+      <section class="menu-panel" aria-label="Navigation du menu FX3">
+        <div class="search-wrap">
+          <label class="sr-only" for="searchInput">Rechercher un réglage</label>
+          <span class="search-icon">⌕</span>
+          <input id="searchInput" type="search" autocomplete="off" placeholder="FIND A SETTING…" />
+          <button id="clearSearch" class="clear-search" aria-label="Effacer la recherche">×</button>
+        </div>
+
+        <div class="crumb-row">
+          <button id="backBtn" class="back-btn" disabled>← BACK</button>
+          <div id="breadcrumb" class="breadcrumb">FX3 · MOVIE</div>
+        </div>
+
+        <div id="menuHeader" class="menu-header">
+          <div class="eyebrow">CAMERA MENU</div>
+          <h1>FX3 · MOVIE</h1>
+          <p>Choisis un onglet. Les intitulés du menu restent en anglais, les explications sont en français.</p>
+        </div>
+
+        <div id="menuList" class="menu-list" role="list"></div>
+        <div id="searchResults" class="search-results hidden"></div>
+      </section>
+
+      <aside class="info-panel" id="infoPanel" aria-live="polite">
+        <div class="info-empty">
+          <div class="info-kicker">BOS GUIDE</div>
+          <h2>À quoi sert ce réglage ?</h2>
+          <p>Sélectionne un élément du menu. L'explication apparaît ici avec son chemin, ses options et, quand c'est utile, un conseil de tournage.</p>
+          <div class="info-note">V1 · Mode vidéo · contenu volontairement ciblé sur les réglages les plus utiles au plateau.</div>
+        </div>
+      </aside>
+    </main>
+
+    <footer class="footer">
+      <span>BRUNO ONSET · FX3 GUIDE V1</span>
+      <span>Guide indépendant — non affilié à Sony.</span>
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
