@@ -1,37 +1,5 @@
 const MENU = [
   {
-    id: 'main', title: 'Main', subtitle: 'Réglages essentiels de tournage', children: [
-      setting('rec-frame-rate', 'Rec Frame Rate', 'Cadence d’enregistrement du projet.', 'Main → Rec Frame Rate',
-        'Détermine le nombre d’images enregistrées par seconde. Le choix doit rester cohérent avec la cadence de diffusion et le rendu de mouvement souhaité.',
-        [['23.98p / 25p / 29.97p', 'Cadences courantes pour une lecture en temps réel.'], ['50p / 59.94p', 'Plus fluide et utile pour un ralenti léger en postproduction.'], ['100p / 119.88p', 'Haute cadence pour ralenti, avec contraintes accrues de débit, lumière et format.']],
-        'En Europe, 25p reste une base très simple pour beaucoup de productions web/documentaires. Choisis la cadence avant de régler le shutter.'),
-      setting('white-balance', 'White Balance', 'Balance des blancs et température de couleur.', 'Main → White Balance',
-        'Corrige la dominante liée à la lumière ambiante ou permet au contraire de choisir volontairement une dominante.',
-        [['Auto', 'La caméra adapte automatiquement la balance des blancs.'], ['C.Temp./Filter', 'Réglage manuel de la température de couleur et de la correction colorimétrique.'], ['Custom 1/2/3', 'Mémorisation d’une balance des blancs mesurée.']],
-        'En tournage maîtrisé, préfère une valeur fixe ou une balance personnalisée : une dérive automatique pendant un plan est beaucoup plus difficile à corriger qu’une légère erreur constante.'),
-      setting('picture-profile', 'Picture Profile', 'Profils gamma/couleur hors workflow Log dédié.', 'Main → Picture Profile',
-        'Permet de charger des combinaisons de gamma, espace couleur et paramètres d’image. Selon ton workflow, certains profils peuvent être remplacés par les modes Log dédiés ou S-Cinetone.',
-        [['Off', 'Aucun Picture Profile actif.'], ['PP1–PP11', 'Emplacements préconfigurés/modifiables selon la configuration caméra.']],
-        'Pour une V1 BOS simple : distingue surtout S-Cinetone, Picture Profile classique et Log Shooting. Évite de cumuler des logiques de réglage différentes sans raison.'),
-      setting('file-format', 'File Format', 'Codec / famille de format vidéo.', 'Main → File Format',
-        'Choisit la famille de codec utilisée pour enregistrer les fichiers vidéo. Le format influence la qualité, le débit, la compatibilité et la charge en postproduction.',
-        [['XAVC HS 4K', 'HEVC/H.265 : fichiers efficaces mais décodage plus exigeant.'], ['XAVC S 4K', 'H.264 long-GOP : bon compromis de compatibilité.'], ['XAVC S-I 4K', 'All-Intra : fichiers plus lourds, montage souvent plus confortable.']],
-        'Le “meilleur” codec dépend autant de la postproduction que du tournage. Pour choisir la carte et la durée d’enregistrement, renvoie-toi à MEDIA.'),
-      setting('steadyshot', 'SteadyShot', 'Stabilisation du boîtier.', 'Main → SteadyShot',
-        'Active et configure la stabilisation. Le mode choisi dépend du type de plan, de l’optique et du besoin de conserver tout l’angle de champ.',
-        [['Off', 'Aucune stabilisation interne.'], ['Standard', 'Stabilisation avec recadrage limité.'], ['Active', 'Stabilisation renforcée avec recadrage supplémentaire.']],
-        'Sur trépied, slider ou certains rigs, teste le mode Off : une stabilisation active peut parfois créer des micro-corrections indésirables.'),
-      setting('focus-mode', 'Focus Mode', 'Mode autofocus ou manuel.', 'Main → Focus Mode',
-        'Détermine si la mise au point est automatique, continue ou manuelle.',
-        [['AF-C', 'Autofocus continu, le plus utile en vidéo pour un sujet mobile.'], ['MF', 'Mise au point manuelle.']],
-        'AF-C est puissant sur la FX3, mais la vitesse de transition et la sensibilité de changement de sujet comptent autant que le simple choix AF/MF.'),
-      setting('focus-area', 'Focus Area', 'Zone utilisée par l’autofocus.', 'Main → Focus Area',
-        'Détermine dans quelle partie de l’image la caméra cherche le sujet à mettre au point.',
-        [['Wide', 'La caméra choisit dans une grande partie de l’image.'], ['Zone', 'Recherche dans une zone définie.'], ['Spot', 'Zone AF plus précise et positionnable.'], ['Tracking', 'Suit un sujet sélectionné.']],
-        'Pour un tournage documentaire, Tracking + détection de visage/œil est souvent très efficace, mais garde un moyen rapide de reprendre la main.'),
-    ]
-  },
-  {
     id: 'shooting', title: 'Shooting', subtitle: 'Qualité, enregistrement, média et modes', children: [
       {
         id: 'image-quality', title: 'Image Quality/Rec', subtitle: 'Codec, cadence, Log, proxy…', children: [
@@ -218,7 +186,6 @@ const themeToggle = document.querySelector('#themeToggle');
 const familyRail = document.querySelector('#familyRail');
 
 const FAMILY_ICONS = {
-  main: `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M7 4v6M4 17h16M17 14v6"/></svg>`,
   shooting: `<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="6" width="14" height="12" rx="2"/><path d="m17.5 10 3-2v8l-3-2z"/><circle cx="10.5" cy="12" r="2.7"/></svg>`,
   'exposure-color': `<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9 7 7M17 17l2.1 2.1M19.1 4.9 17 7M7 17l-2.1 2.1"/></svg>`,
   focus: `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H4a1 1 0 0 0-1 1v4M16 3h4a1 1 0 0 1 1 1v4M8 21H4a1 1 0 0 1-1-1v-4M16 21h4a1 1 0 0 0 1-1v-4"/><circle cx="12" cy="12" r="3.5"/></svg>`,
@@ -233,7 +200,7 @@ function renderFamilyRail() {
     btn.className = 'family-btn' + (activeTop === item.id ? ' active' : '');
     btn.title = item.title;
     btn.setAttribute('aria-label', item.title);
-    btn.innerHTML = `<span class="family-icon">${FAMILY_ICONS[item.id] || FAMILY_ICONS.main}</span><span class="family-label">${item.title}</span>`;
+    btn.innerHTML = `<span class="family-icon">${FAMILY_ICONS[item.id] || FAMILY_ICONS.shooting}</span><span class="family-label">${item.title}</span>`;
     btn.addEventListener('click', () => {
       state.stack = [item];
       state.selected = null;
@@ -322,7 +289,7 @@ function resetInfo() {
     <div class="info-kicker">BOS GUIDE</div>
     <h2>À quoi sert ce réglage ?</h2>
     <p>Sélectionne un élément du menu. L'explication apparaît ici avec son chemin, ses options et, quand c'est utile, un conseil de tournage.</p>
-    <div class="info-note">V1.1 · Mode vidéo · contenu volontairement ciblé sur les réglages les plus utiles au plateau.</div>
+    <div class="info-note">V1.7 · Mode vidéo · contenu volontairement ciblé sur les réglages les plus utiles au plateau.</div>
   </div>`;
 }
 
