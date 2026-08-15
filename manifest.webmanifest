@@ -1,7 +1,7 @@
 {
   "name": "Bruno OnSet — FX3 Guide",
   "short_name": "BOS FX3",
-  "start_url": "./",
+  "start_url": "./index.html?v=1.15",
   "display": "standalone",
   "background_color": "#F3F1EC",
   "theme_color": "#F3F1EC",
