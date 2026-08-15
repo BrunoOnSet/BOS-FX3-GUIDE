@@ -1,7 +1,7 @@
-BRUNO ONSET — FX3 GUIDE V1.3
+BRUNO ONSET — FX3 GUIDE V1.5
 
 Correctif principal : mise à jour du cache mobile / PWA.
-- Cache versionné v1.3
+- Cache versionné v1.4
 - Suppression automatique des anciens caches
 - Activation immédiate du nouveau service worker
 - Réseau prioritaire pour charger la version la plus récente
@@ -9,3 +9,5 @@ Correctif principal : mise à jour du cache mobile / PWA.
 - Fonctionnement hors-ligne conservé grâce au cache de secours
 
 Mode LIGHT par défaut conservé, bleu BOS #2F5B66 conservé.
+
+V1.5 — DA : header en bulle, lettres B/O/S de BRUNO ONSET en bleu BOS, onglet famille actif rempli en bleu BOS.

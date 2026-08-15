@@ -1,10 +1,10 @@
-const CACHE = 'bos-fx3-v1-3';
+const CACHE = 'bos-fx3-v1-5';
 const ASSETS = [
   './',
   './index.html',
-  './styles.css?v=1.3',
-  './app.js?v=1.3',
-  './manifest.webmanifest?v=1.3'
+  './styles.css?v=1.5',
+  './app.js?v=1.5',
+  './manifest.webmanifest?v=1.5'
 ];
 
 self.addEventListener('install', event => {
