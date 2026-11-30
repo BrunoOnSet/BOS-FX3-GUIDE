@@ -9,13 +9,13 @@
   <meta name="apple-mobile-web-app-title" content="BOS FX3 SIM">
   <title>BOS — FX3 SIM</title>
 
-  <link rel="manifest" href="manifest.webmanifest?v=3.3">
-  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=3.3">
-  <link rel="apple-touch-icon" href="apple-touch-icon.png?v=3.3">
+  <link rel="manifest" href="manifest.webmanifest?v=3.4">
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=3.4">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png?v=3.4">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=3.3">
+  <link rel="stylesheet" href="styles.css?v=3.4">
 </head>
 <body>
   <main class="app-shell shell">
@@ -82,15 +82,33 @@
     <aside id="infoPanel" class="guide-panel hidden" aria-live="polite"></aside>
 
     <section class="project-contact project-contact-top" aria-label="Contact professionnel">
-      <a class="project-contact-btn" href="mailto:brunoguillardcontact@gmail.com?subject=BOS%20FX3%20SIM">Parler de votre tournage <span aria-hidden="true">→</span></a>
+      <button class="project-contact-btn" id="projectContactBtn" type="button">Parler de votre tournage <span aria-hidden="true">→</span></button>
     </section>
 
     <div class="feedback-contact">
       <a class="feedback-contact-link" href="mailto:brunoguillardcontact@gmail.com?subject=Suggestion%20%E2%80%94%20BOS%20FX3%20SIM">Une idée pour améliorer l’application ? <span aria-hidden="true">→</span></a>
     </div>
 
-    <footer class="footer">BOS — Bruno OnSet · FX3 SIM · V3.3</footer>
+    <footer class="footer">BOS — Bruno OnSet · FX3 SIM · V3.4</footer>
   </main>
-  <script src="app.js?v=3.3"></script>
+
+  <dialog id="projectDialog" class="sheet project-sheet">
+    <form method="dialog" class="sheet-inner project-sheet-inner">
+      <div class="project-sheet-head">
+        <div><span class="project-kicker">BRUNO ONSET</span></div>
+        <button class="project-close" value="close" aria-label="Fermer">×</button>
+      </div>
+      <div class="project-actions">
+        <a class="project-email-btn" href="mailto:brunoguillardcontact@gmail.com?subject=Projet%20de%20tournage%20%E2%80%94%20Bruno%20OnSet&body=Bonjour%20Bruno%2C%0A%0AJe%20vous%20contacte%20depuis%20Bruno%20OnSet.%0A%0A">Écrire à Bruno <span aria-hidden="true">→</span></a>
+        <div class="project-secondary-links">
+          <a class="project-secondary-link" href="https://wa.me/33679979111?text=Bonjour%20Bruno%2C%0A%0AJe%20vous%20contacte%20depuis%20Bruno%20OnSet.%0A%0A" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+          <span aria-hidden="true">·</span>
+          <a class="project-secondary-link" href="https://brunoguillard.com" target="_blank" rel="noopener noreferrer">BrunoGuillard.com</a>
+        </div>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="app.js?v=3.4"></script>
 </body>
 </html>
