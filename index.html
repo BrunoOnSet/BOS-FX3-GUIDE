@@ -1,17 +1,74 @@
 <!doctype html>
-<html lang="fr"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#F3F1EC"><title>Bruno OnSet — FX3 Guide</title>
-<link rel="manifest" href="manifest.webmanifest?v=2.0"><link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=2.0"><link rel="apple-touch-icon" href="apple-touch-icon.png?v=2.0"><link rel="stylesheet" href="styles.css?v=2.0">
-</head><body><div class="app-shell">
-<header class="topbar"><div class="top-inner"><div class="top-title" data-action="home" role="button" tabindex="0"><div class="tool-eyebrow"><span class="eyebrow-logo">BOS</span><span class="eyebrow-brand"><span class="bos-letter">B</span>RUNO <span class="bos-letter">O</span>N<span class="bos-letter">S</span>ET</span></div><h1>FX3 Guide</h1></div><button class="mode-btn" id="themeToggle">DARK</button></div></header>
-<div class="utility-row"><span class="firmware-pill">FX3 · FW 7.02</span><span class="utility-note">MOVIE / S&amp;Q</span><span class="utility-note source-pill">SONY HELP GUIDE</span></div>
-<main class="workspace"><section class="menu-panel">
-<div class="search-wrap"><span class="search-icon">⌕</span><input id="searchInput" type="search" autocomplete="off" placeholder="FIND A SETTING…"><button id="clearSearch" class="clear-search" aria-label="Effacer">×</button></div>
-<nav id="familyRail" class="family-rail" aria-label="Menu tabs"></nav>
-<div class="crumb-row"><button id="backBtn" class="back-btn">← BACK</button><div class="path-block"><div class="path-label">MENU PATH</div><div id="breadcrumb" class="breadcrumb"></div></div></div>
-<div id="menuHeader" class="menu-header"></div><div id="menuList" class="menu-list"></div><div id="searchResults" class="search-results hidden"></div>
-</section>
-<aside class="info-panel" id="infoPanel"><div class="info-empty"><div class="info-kicker">BOS GUIDE</div><h2>À quoi sert ce réglage ?</h2><p>Sélectionne un réglage. Son chemin Sony en anglais, son rôle et ses principales options apparaissent ici.</p><div class="info-note">V2.0 · Arborescence Movie/S&amp;Q reconstruite à partir du Help Guide officiel Sony.</div></div></aside></main>
-<footer class="footer"><span>BOS · V2.0</span><span>Menu anglais · explications françaises</span><span>Guide indépendant — non affilié à Sony.</span></footer>
-</div><script src="app.js?v=2.0"></script></body></html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#F3F1EC">
+<title>Bruno OnSet — FX3 SIM</title>
+<link rel="manifest" href="manifest.webmanifest?v=3.0">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=3.0">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=3.0">
+<link rel="stylesheet" href="styles.css?v=3.0">
+</head>
+<body>
+<div class="app-shell">
+  <header class="bos-topbar">
+    <div class="bos-top-inner">
+      <div class="bos-brand" data-action="home" role="button" tabindex="0">
+        <span class="bos-pill">BOS</span>
+        <div>
+          <div class="bos-name"><span>B</span>RUNO <span>O</span>N<span>S</span>ET</div>
+          <h1>FX3 SIM</h1>
+        </div>
+      </div>
+      <button class="mode-btn" id="themeToggle">DARK</button>
+    </div>
+  </header>
+  <div class="utility-row">
+    <span class="firmware-pill">FX3 · FW 7.02</span>
+    <span class="utility-note">MOVIE / S&amp;Q</span>
+    <span class="utility-note">TRAINING SIMULATOR</span>
+  </div>
+  <section class="search-card">
+    <div class="search-wrap">
+      <span class="search-icon">⌕</span>
+      <input id="searchInput" type="search" autocomplete="off" placeholder="FIND A SETTING…">
+      <button id="clearSearch" class="clear-search" aria-label="Effacer">×</button>
+    </div>
+    <div id="searchResults" class="search-results hidden"></div>
+  </section>
+  <section class="sim-card" aria-label="Simulateur du menu Sony FX3">
+    <div class="sony-screen">
+      <div class="sony-header">
+        <button id="simBack" class="sony-back" aria-label="Retour">‹</button>
+        <div id="simTitle" class="sony-title">Shooting</div>
+        <div id="simCounter" class="sony-counter">1/7</div>
+      </div>
+      <div class="sony-body">
+        <nav id="tabRail" class="sony-tabs" aria-label="Menu tabs"></nav>
+        <div id="groupRail" class="sony-groups" aria-label="Menu groups"></div>
+        <div id="itemPane" class="sony-items" aria-label="Menu items"></div>
+      </div>
+      <div class="sony-footer">
+        <div class="sony-footer-left"><span class="page-symbol">◒</span><span>Page</span></div>
+        <div class="sony-footer-right">
+          <button id="simInfo" class="sony-footer-btn" disabled><span class="qmark">?</span> INFO</button>
+          <button id="simMenu" class="sony-footer-btn"><span class="menu-key">MENU</span> ↩</button>
+        </div>
+      </div>
+    </div>
+    <div class="sim-caption">
+      <div id="breadcrumb" class="sim-path">MENU → Shooting</div>
+      <div>Interface d’entraînement inspirée du menu réel de la Sony FX3.</div>
+    </div>
+  </section>
+  <aside id="infoPanel" class="guide-panel hidden" aria-live="polite"></aside>
+  <footer class="footer">
+    <span>BOS · V3.0</span>
+    <span>Menus & chemins en anglais · explications en français</span>
+    <span>Simulateur indépendant — non affilié à Sony.</span>
+  </footer>
+</div>
+<script src="app.js?v=3.0"></script>
+</body>
+</html>
