@@ -1,7 +1,7 @@
 {
   "name": "BOS — Simulateur de menu",
   "short_name": "BOS Menu",
-  "start_url": "./index.html?v=5.0",
+  "start_url": "./index.html?v=5.1",
   "display": "standalone",
   "background_color": "#F3F1EC",
   "theme_color": "#F3F1EC",
