@@ -650,6 +650,7 @@ function switchCamera(name){
   currentCamera=name;
   localStorage.setItem('bos-menu-camera',name);
   MENU=CAMERA_META[name].menu;
+  FLAT=flatten(MENU);
   shootingIndex=Math.max(0,MENU.findIndex(t=>t.title==="Shooting"));
   state={tab:shootingIndex,group:0,nodePath:[],selected:null,settingScreen:false,infoOpen:false};
   hideGuide();
@@ -763,7 +764,7 @@ function flatten(nodes,anc=[]){
   }
   return out;
 }
-const FLAT=flatten(MENU);
+let FLAT=flatten(MENU);
 
 function normalize(s){return (s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'')}
 function doSearch(q){
