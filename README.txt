@@ -1,4 +1,4 @@
-BOS — SIMULATEUR DE MENU V5.4
+BOS — SIMULATEUR DE MENU V5.5
 
 Application pédagogique Bruno OnSet pour l’entraînement aux menus Sony.
 
@@ -39,3 +39,7 @@ Projet indépendant, non affilié à Sony.
 - BURANO : ajout des pictogrammes du Full Menu recréés en SVG à partir du Full Menu visible dans le manuel Sony BURANO 3.0.
 - Les catégories User, Shooting, Project, Paint/Look, TC/Media, Monitoring, Audio, Clip Operations, Technical, Network et Maintenance disposent désormais de leur symbole dans la colonne principale.
 - Les catégories communes réutilisent la même famille de symboles Sony que la FX6 lorsqu’elle est identique ; Clip Operations possède son pictogramme dédié.
+
+- BURANO V5.5 : reconstruction visuelle du Full Menu d’après le simulateur Sony officiel et le manuel MPC-2610 Firmware 3.0.
+- Interface beaucoup plus compacte : bandeau gris, lignes de 27–28 px, fond noir/gris, sélection jaune/orange Sony et densité proche de l’écran caméra.
+- Le footer générique BOS est masqué à l’intérieur de l’écran BURANO afin de mieux reproduire le Full Menu réel.
