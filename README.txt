@@ -1,4 +1,4 @@
-BOS — SIMULATEUR DE MENU V5.2
+BOS — SIMULATEUR DE MENU V5.3
 
 Application pédagogique Bruno OnSet pour l’entraînement aux menus Sony.
 
@@ -32,3 +32,6 @@ Toutes les valeurs sélectionnables possibles ne sont pas encore simulées pour 
 Projet indépendant, non affilié à Sony.
 
 - Correction FX6/BURANO : Edit User n’est plus affiché comme catégorie principale permanente ; l’accès se fait depuis User > Edit User Menu, puis l’écran Edit User s’ouvre au niveau supérieur.
+
+- FX6 : ajout des pictogrammes du Full Menu recréés en SVG à partir de captures réelles de l’interface Sony.
+- Les 11 catégories principales disposent désormais de leur symbole propre : User, Shooting, Project, Paint/Look, TC/Media, Monitoring, Audio, Thumbnail, Technical, Network et Maintenance.
