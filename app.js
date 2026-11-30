@@ -61,10 +61,13 @@ function switchTab(i){
 function selectGroup(i){
   state.group=i;state.nodePath=[];state.selected=null;state.settingScreen=false;state.infoOpen=false;
   hideGuide();render();
+  if(currentGroup())showGuide(currentGroup());
 }
 function selectItem(x){
   if(x.type==='node'){
-    state.nodePath.push(x);state.selected=null;state.settingScreen=false;state.infoOpen=false;hideGuide();render();return;
+    state.nodePath.push(x);state.selected=null;state.settingScreen=false;state.infoOpen=false;hideGuide();render();
+    showGuide(x);
+    return;
   }
   state.selected=x;state.infoOpen=false;hideGuide();
   state.settingScreen=!!(x.options&&x.options.length);
@@ -81,15 +84,32 @@ function resetMenu(){
 simBack.addEventListener('click',goBack);
 simMenu.addEventListener('click',resetMenu);
 
+function noteStorageKey(path){return 'bos-fx3-note::'+path}
 function showGuide(x){
   if(!x)return;
   const opts=x.options?.length?`<div class="guide-section">OPTIONS / LOGIQUE</div><div class="guide-options">${x.options.map(o=>`<span class="guide-option">${o}</span>`).join('')}</div>`:'';
   const real=x.realPath||x.path||pathParts().join(' → ');
   const note=x.note?`<div class="guide-section">À RETENIR</div><div class="guide-description">${x.note}</div>`:'';
-  infoPanel.innerHTML=`<button class="guide-close" id="guideClose">FERMER</button><div class="guide-kicker">BOS GUIDE</div><h2>${x.title}</h2><div class="guide-description">${x.description||''}</div><div class="guide-path"><strong>MENU PATH</strong><br>${real}</div>${opts}${note}<a class="sony-source" href="${x.source||'https://helpguide.sony.net/ilc/2210/v1/en/contents/TP1000888827.html'}" target="_blank" rel="noopener">SOURCE SONY ↗</a>`;
+  const storageKey=noteStorageKey(real);
+  infoPanel.innerHTML=`<button class="guide-close" id="guideClose">FERMER</button><div class="guide-kicker">BOS GUIDE</div><h2>${x.title}</h2><div class="guide-description">${x.description||''}</div><div class="personal-note"><div class="personal-note-head"><span class="personal-note-title">NOTES</span><span class="personal-note-status" id="noteStatus">Sauvegarde automatique</span></div><textarea id="personalNote" class="personal-note-input" rows="4" placeholder="Ajouter une note personnelle sur ce réglage…"></textarea></div><div class="guide-path"><strong>MENU PATH</strong><br>${real}</div>${opts}${note}<a class="sony-source" href="${x.source||'https://helpguide.sony.net/ilc/2210/v1/en/contents/TP1000888827.html'}" target="_blank" rel="noopener">SOURCE SONY ↗</a>`;
   infoPanel.classList.remove('hidden');state.infoOpen=true;
   $('#guideClose').addEventListener('click',hideGuide);
-
+  const noteInput=$('#personalNote');
+  const noteStatus=$('#noteStatus');
+  try{noteInput.value=localStorage.getItem(storageKey)||''}catch(_){}
+  let saveTimer=null;
+  noteInput.addEventListener('input',()=>{
+    noteStatus.textContent='Enregistrement…';
+    clearTimeout(saveTimer);
+    saveTimer=setTimeout(()=>{
+      try{
+        const value=noteInput.value;
+        if(value.trim())localStorage.setItem(storageKey,value);
+        else localStorage.removeItem(storageKey);
+        noteStatus.textContent='Enregistré';
+      }catch(_){noteStatus.textContent='Non enregistré'}
+    },220);
+  });
 }
 function hideGuide(){infoPanel.classList.add('hidden');state.infoOpen=false}
 simInfo.addEventListener('click',()=>showGuide(state.selected));
@@ -139,4 +159,4 @@ setTheme(localStorage.getItem('bos-fx3-theme')||'light');
 
 document.querySelector('[data-action="home"]').addEventListener('click',()=>switchTab(shootingIndex));
 render();
-if('serviceWorker'in navigator)navigator.serviceWorker.register('./sw.js?v=3.2').catch(()=>{});
+if('serviceWorker'in navigator)navigator.serviceWorker.register('./sw.js?v=3.3').catch(()=>{});
