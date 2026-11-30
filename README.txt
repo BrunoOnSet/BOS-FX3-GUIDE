@@ -1,24 +1,32 @@
-BOS — SIMULATEUR DE MENU V4.0
+BOS — SIMULATEUR DE MENU V5.0
 
-Application pédagogique Bruno OnSet pour l’entraînement aux menus caméra.
+Application pédagogique Bruno OnSet pour l’entraînement aux menus Sony.
 
-Caméras :
+Caméras intégrées :
 - Sony FX3 — firmware de référence 7.02
 - Sony FX30 — firmware de référence 6.01
 - Sony FX6 — firmware de référence 6.02
+- Sony BURANO — firmware de référence 3.00
+- Sony VENICE 2 — firmware de référence 5.00
 
 Principes :
-- FX3 et FX30 utilisent leur logique officielle Menu tab → Menu group → Menu item.
-- FX6 utilise sa logique Full Menu professionnelle : User, Shooting, Project, Paint/Look, TC/Media, Monitoring, Audio, Thumbnail, Technical, Network, Maintenance.
-- Menus et chemins en anglais.
-- Explications en français.
-- Recherche propre à la caméra sélectionnée.
-- Notes personnelles persistantes et séparées par caméra + chemin complet.
+- Chaque caméra possède sa propre base de menus.
+- FX3 / FX30 conservent leur logique visuelle Alpha/Cinema Line à onglets.
+- FX6 conserve son Full Menu professionnel.
+- BURANO et VENICE 2 utilisent une présentation CineAlta dédiée, sombre et à sélection orange.
+- Menus et chemins en anglais ; explications en français.
+- Recherche recalculée pour la caméra sélectionnée.
+- Notes personnelles persistantes séparées par caméra + chemin complet.
 - Interface extérieure basée sur BOS LIGHT.
 
-Sources de structure :
-- FX3 Help Guide Sony
-- FX30 Help Guide Sony
-- FX6 Operating Instructions Software Version 6.0 + firmware 6.02 pour les ajouts récents.
+Sources principales :
+- Sony Help Guide FX3
+- Sony Help Guide FX30
+- Sony FX6 Operating Instructions / Software Version 6.x
+- Sony BURANO Operating Instructions / Software Version 3.0
+- Sony VENICE 2 Operating Instructions / Firmware Version 5.0
+
+La structure BURANO et VENICE 2 reprend les rubriques et paramètres du Full Menu officiel.
+Toutes les valeurs sélectionnables possibles ne sont pas encore simulées pour chaque paramètre ; elles pourront être enrichies progressivement.
 
 Projet indépendant, non affilié à Sony.
