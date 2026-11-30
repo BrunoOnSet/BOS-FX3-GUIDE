@@ -1,4 +1,4 @@
-BOS FX3 SIM V3.3
+BOS FX3 SIM V3.4
 
 Simulateur pédagogique du menu Sony FX3, destiné à l'entraînement. L'interface extérieure reprend la direction artistique de BOS LIGHT.
 - Interface visuelle très proche de la logique du menu FX3
@@ -12,3 +12,5 @@ Simulateur pédagogique du menu Sony FX3, destiné à l'entraînement. L'interfa
 Projet indépendant, non affilié à Sony.
 
 - Notes personnelles par réglage, groupe et sous-menu, sauvegardées localement dans le navigateur.
+
+- Bouton « Parler de votre tournage » aligné exactement sur BOS LIGHT (CTA, icône clap et dialogue de contact).
