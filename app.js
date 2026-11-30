@@ -962,7 +962,7 @@ if(!CAMERA_META[currentCamera])currentCamera="FX3";
 let MENU=CAMERA_META[currentCamera].menu;
 
 const $=s=>document.querySelector(s);
-const tabRail=$('#tabRail'),groupRail=$('#groupRail'),itemPane=$('#itemPane'),simTitle=$('#simTitle'),simCounter=$('#simCounter'),simBack=$('#simBack'),simInfo=$('#simInfo'),simMenu=$('#simMenu'),breadcrumb=$('#breadcrumb'),infoPanel=$('#infoPanel'),searchInput=$('#searchInput'),searchResults=$('#searchResults'),clearSearch=$('#clearSearch');
+const tabRail=$('#tabRail'),groupRail=$('#groupRail'),itemPane=$('#itemPane'),simTitle=$('#simTitle'),simCounter=$('#simCounter'),simBack=$('#simBack'),cameraBack=$('#cameraBackBtn'),simInfo=$('#simInfo'),simMenu=$('#simMenu'),breadcrumb=$('#breadcrumb'),infoPanel=$('#infoPanel'),searchInput=$('#searchInput'),searchResults=$('#searchResults'),clearSearch=$('#clearSearch');
 
 const TAB_COLORS={"My Menu":"#343434","Main":"#474747","Shooting":"#df1748","Exposure/Color":"#e1178c","Focus":"#67408e","Playback":"#126c9f","Network":"#287438","Setup":"#79591d"};
 let shootingIndex=Math.max(0,MENU.findIndex(t=>t.title==="Shooting"));
@@ -1062,6 +1062,10 @@ function optionDescription(setting,o){
   return "Valeur « "+label+" » disponible pour le réglage « "+(setting?.title||"")+" ».";
 }
 function optionSearchText(options){return (options||[]).map(optionLabel).join(" ")}
+function setBackDisabled(disabled){
+  simBack.disabled=disabled;
+  if(cameraBack)cameraBack.disabled=disabled;
+}
 function renderItems(){
   const groups=topGroups();
   const counterTotal=Math.max(1,groups.length);
@@ -1072,7 +1076,7 @@ function renderItems(){
 
   if(currentCamera==='VENICE2'&&!state.veniceGroupOpen){
     itemPane.innerHTML='';
-    simBack.disabled=true;
+    setBackDisabled(true);
     simInfo.disabled=true;
     breadcrumb.textContent=pathParts().slice(0,2).join(' → ');
     return;
@@ -1080,7 +1084,7 @@ function renderItems(){
 
   if(currentCamera==='BURANO'&&!state.buranoGroupOpen){
     itemPane.innerHTML='';
-    simBack.disabled=true;
+    setBackDisabled(true);
     simInfo.disabled=true;
     breadcrumb.textContent=pathParts().slice(0,2).join(' → ');
     return;
@@ -1101,7 +1105,7 @@ function renderItems(){
     itemPane.innerHTML=items.length?items.map((x,i)=>`<button class="sony-item ${state.selected===x?'selected':''}" data-item="${i}"><span class="sony-item-title">${x.title}</span><span class="sony-item-right">${x.type==='node'?'<span class="sony-sub-arrow">›</span>':''}</span></button>`).join(''):'<div class="sony-empty-items">No menu item.</div>';
     itemPane.querySelectorAll('[data-item]').forEach(btn=>btn.addEventListener('click',()=>selectItem(currentItems()[+btn.dataset.item])));
   }
-  simBack.disabled=currentCamera==='VENICE2'?!state.veniceGroupOpen:(currentCamera==='BURANO'?!state.buranoGroupOpen:(!state.settingScreen&&state.nodePath.length===0));
+  setBackDisabled(currentCamera==='VENICE2'?!state.veniceGroupOpen:(currentCamera==='BURANO'?!state.buranoGroupOpen:(!state.settingScreen&&state.nodePath.length===0)));
   simInfo.disabled=!state.selected;
   breadcrumb.textContent=pathParts().join(' → ');
 }
@@ -1142,6 +1146,7 @@ function resetMenu(){
   state.nodePath=[];state.selected=null;state.settingScreen=false;state.infoOpen=false;state.veniceGroupOpen=false;state.buranoGroupOpen=false;hideGuide();render();
 }
 simBack.addEventListener('click',goBack);
+if(cameraBack)cameraBack.addEventListener('click',goBack);
 simMenu.addEventListener('click',resetMenu);
 
 function noteStorageKey(path){return 'bos-menu-note::'+currentCamera+'::'+path}
@@ -1243,7 +1248,7 @@ setTheme(localStorage.getItem('bos-fx3-theme')||'light');
 
 document.querySelector('[data-action="home"]').addEventListener('click',()=>switchTab(shootingIndex));
 render();
-if('serviceWorker'in navigator)navigator.serviceWorker.register('./sw.js?v=5.9').catch(()=>{});
+if('serviceWorker'in navigator)navigator.serviceWorker.register('./sw.js?v=5.10').catch(()=>{});
 
 const projectContactBtn=document.getElementById('projectContactBtn');
 const projectDialog=document.getElementById('projectDialog');
