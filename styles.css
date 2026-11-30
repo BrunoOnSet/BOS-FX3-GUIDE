@@ -1990,3 +1990,266 @@ html[data-theme="dark"] .project-email-btn{background:#7FA7B0;border-color:#7FA7
     font-size:10px;
   }
 }
+
+
+/* ===== BURANO — EXACT FULL MENU STRUCTURE FROM SONY SIMULATOR V5.9 =====
+   Reference: official Sony BURANO simulator + user-provided screenshot. */
+.sony-screen.burano-mode{
+  --cine-accent:#f5a400;
+  --burano-icon-cut:#262626;
+  background:#050505;
+  border-radius:0;
+  overflow:hidden;
+}
+.sony-screen.burano-mode .sony-header{
+  position:relative;
+  display:block;
+  height:52px;
+  min-height:52px;
+  padding:0;
+  background:#050505;
+  border:0;
+}
+.sony-screen.burano-mode .sony-header > *{
+  display:none!important;
+}
+.sony-screen.burano-mode .sony-header::after{
+  content:"Stby";
+  position:absolute;
+  left:50%;
+  top:50%;
+  transform:translate(-50%,-46%);
+  color:#08ef15;
+  font-family:Arial,"Helvetica Neue",sans-serif;
+  font-size:26px;
+  font-weight:400;
+  line-height:1;
+}
+.sony-screen.burano-mode .sony-body{
+  display:grid;
+  grid-template-columns:49% 51%;
+  grid-template-rows:1fr;
+  min-height:360px;
+  max-height:360px;
+  margin:0 12px 12px;
+  background:#262626;
+  border:1px solid #d8d8d8;
+  box-sizing:border-box;
+}
+.sony-screen.burano-mode .sony-tabs{
+  grid-column:1;
+  grid-row:1;
+  width:auto;
+  min-width:0;
+  background:#272727;
+  border:0;
+  border-right:2px solid #111;
+  overflow-y:auto;
+  padding:0 10px 0 8px;
+}
+.sony-screen.burano-mode .sony-tab.burano-tab{
+  width:100%;
+  min-width:0;
+  height:45px;
+  min-height:45px;
+  display:grid;
+  grid-template-columns:45px minmax(0,1fr);
+  align-items:center;
+  gap:0;
+  padding:0 8px 0 3px;
+  border:0;
+  background:#272727!important;
+  color:#f2f2f2;
+  opacity:1;
+  text-align:left;
+}
+.sony-screen.burano-mode .sony-tab.burano-tab:hover:not(.active){
+  background:#323232!important;
+}
+.sony-screen.burano-mode .sony-tab.burano-tab.active{
+  --burano-icon-cut:#171717;
+  background:var(--cine-accent)!important;
+  color:#090909;
+}
+.sony-screen.burano-mode .sony-tab.burano-tab.active:after{display:none}
+.sony-screen.burano-mode .burano-menu-icon{
+  width:39px;
+  height:34px;
+  min-width:39px;
+  border:0;
+  display:grid;
+  place-items:center;
+  color:currentColor;
+}
+.sony-screen.burano-mode .burano-menu-icon svg{
+  width:31px;
+  height:29px;
+}
+.sony-screen.burano-mode .burano-tab-label{
+  height:auto;
+  padding:0;
+  font-size:19px;
+  line-height:1;
+  font-weight:400;
+  color:currentColor;
+}
+.sony-screen.burano-mode .sony-tab.burano-tab[data-tab-title="Clip Operations"]:not(.active){
+  color:#8f8f8f;
+}
+.sony-screen.burano-mode .sony-groups,
+.sony-screen.burano-mode .sony-items{
+  grid-column:2;
+  grid-row:1;
+  min-width:0;
+  background:#282828;
+  border:0;
+  overflow-y:auto;
+}
+.sony-screen.burano-mode .sony-groups{display:block}
+.sony-screen.burano-mode .sony-items{display:none}
+.sony-screen.burano-mode.burano-detail-open .sony-groups{display:none}
+.sony-screen.burano-mode.burano-detail-open .sony-items{display:block}
+.sony-screen.burano-mode .burano-pane-head{
+  position:sticky;
+  top:0;
+  z-index:2;
+  height:31px;
+  min-height:31px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:0 7px 0 9px;
+  background:#8a8a8a;
+  color:#f5f5f5;
+  border-bottom:1px solid #333;
+  font-size:17px;
+  line-height:1;
+}
+.sony-screen.burano-mode .burano-page-no{
+  min-width:28px;
+  height:22px;
+  display:grid;
+  place-items:center;
+  background:#ededed;
+  color:#292929;
+  font-size:15px;
+}
+.sony-screen.burano-mode .sony-group{
+  width:100%;
+  height:45px;
+  min-height:45px;
+  display:flex;
+  align-items:center;
+  padding:0 12px;
+  border:0;
+  background:#282828;
+  color:#f1f1f1;
+  text-align:left;
+}
+.sony-screen.burano-mode .sony-group:hover,
+.sony-screen.burano-mode .sony-group.active{
+  background:#383838;
+  color:#fff;
+}
+.sony-screen.burano-mode .group-name{
+  padding:0;
+  font-size:19px;
+  line-height:1;
+  font-weight:400;
+}
+.sony-screen.burano-mode .sony-item{
+  height:45px;
+  min-height:45px;
+  padding:0 12px;
+  border:0;
+  background:#282828;
+  color:#f1f1f1;
+}
+.sony-screen.burano-mode .sony-item-title{
+  font-size:17px;
+  font-weight:400;
+}
+.sony-screen.burano-mode .sony-item:hover,
+.sony-screen.burano-mode .sony-item.selected{
+  background:var(--cine-accent);
+  color:#090909;
+}
+.sony-screen.burano-mode .setting-titlebar{
+  height:31px;
+  min-height:31px;
+  padding:0 9px;
+  background:#8a8a8a;
+  border:0;
+  color:#fff;
+  font-size:16px;
+}
+.sony-screen.burano-mode .sony-option,
+.sony-screen.burano-mode .sony-option:first-of-type{
+  height:45px;
+  min-height:45px;
+  padding:0 12px;
+  border:0;
+  background:#282828;
+  color:#f1f1f1;
+  font-size:17px;
+}
+.sony-screen.burano-mode .sony-option-btn:hover,
+.sony-screen.burano-mode .sony-option-btn.selected-option{
+  background:var(--cine-accent)!important;
+  color:#090909!important;
+}
+.sony-screen.burano-mode .sony-footer{display:none}
+@media(max-width:700px){
+  .sony-screen.burano-mode .sony-header{
+    height:42px;
+    min-height:42px;
+  }
+  .sony-screen.burano-mode .sony-header::after{font-size:20px}
+  .sony-screen.burano-mode .sony-body{
+    min-height:310px;
+    max-height:310px;
+    margin:0 7px 7px;
+  }
+  .sony-screen.burano-mode .sony-tabs{padding:0 5px}
+  .sony-screen.burano-mode .sony-tab.burano-tab{
+    height:39px;
+    min-height:39px;
+    grid-template-columns:34px minmax(0,1fr);
+    padding:0 3px;
+  }
+  .sony-screen.burano-mode .burano-menu-icon{
+    width:29px;height:27px;min-width:29px;
+  }
+  .sony-screen.burano-mode .burano-menu-icon svg{width:24px;height:22px}
+  .sony-screen.burano-mode .burano-tab-label{font-size:14px}
+  .sony-screen.burano-mode .sony-group,
+  .sony-screen.burano-mode .sony-item,
+  .sony-screen.burano-mode .sony-option{
+    height:38px;
+    min-height:38px;
+  }
+  .sony-screen.burano-mode .group-name{font-size:14px}
+  .sony-screen.burano-mode .sony-item-title,
+  .sony-screen.burano-mode .sony-option{font-size:13px}
+}
+@media(max-width:440px){
+  .sony-screen.burano-mode .sony-body{
+    grid-template-columns:50% 50%;
+    min-height:285px;
+    max-height:285px;
+    margin:0 4px 5px;
+  }
+  .sony-screen.burano-mode .sony-tab.burano-tab{
+    height:35px;
+    min-height:35px;
+    grid-template-columns:29px minmax(0,1fr);
+  }
+  .sony-screen.burano-mode .burano-menu-icon{
+    width:25px;height:23px;min-width:25px;
+  }
+  .sony-screen.burano-mode .burano-menu-icon svg{width:20px;height:19px}
+  .sony-screen.burano-mode .burano-tab-label{font-size:10.5px}
+  .sony-screen.burano-mode .group-name{font-size:10.5px}
+  .sony-screen.burano-mode .sony-item-title,
+  .sony-screen.burano-mode .sony-option{font-size:10px}
+}
