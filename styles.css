@@ -686,3 +686,220 @@ html[data-theme="dark"] .project-email-btn{background:#7FA7B0;border-color:#7FA7
   .sony-screen.fx6-mode .group-name{font-size:9px}
   .sony-screen.fx6-mode .sony-item-title{font-size:9.5px}
 }
+
+
+/* ===== V5.0 — BURANO / VENICE 2 : CINEALTA FULL MENU ===== */
+.camera-buttons.camera-buttons-five{
+  grid-template-columns:repeat(5,minmax(0,1fr));
+}
+.camera-buttons-five .camera-btn{
+  min-width:0;
+}
+.camera-buttons-five .camera-btn span{
+  white-space:nowrap;
+}
+
+.sony-screen.cinealta-mode{
+  --cine-bg:#050606;
+  --cine-panel:#111314;
+  --cine-panel-2:#1b1e1f;
+  --cine-line:#3a3d3e;
+  --cine-text:#f1f2f2;
+  --cine-muted:#b1b4b5;
+  --cine-accent:#ef8b16;
+  background:var(--cine-bg);
+  color:var(--cine-text);
+  font-family:Arial,"Helvetica Neue",sans-serif;
+}
+.sony-screen.cinealta-mode .sony-header{
+  height:42px;
+  grid-template-columns:36px 1fr auto;
+  padding:0 11px 0 3px;
+  background:#050606;
+  border-bottom:1px solid #414445;
+}
+.sony-screen.cinealta-mode .sony-title{
+  font-size:18px;
+  font-weight:500;
+  letter-spacing:0;
+}
+.sony-screen.cinealta-mode .sony-counter{
+  color:#c7c9ca;
+  font-size:13px;
+}
+.sony-screen.cinealta-mode .sony-body{
+  grid-template-columns:146px minmax(190px,32%) minmax(0,1fr);
+  min-height:430px;
+  background:var(--cine-bg);
+}
+.sony-screen.cinealta-mode .sony-tabs{
+  width:auto;
+  background:#090a0a;
+  border-right:1px solid var(--cine-line);
+  overflow-y:auto;
+}
+.sony-screen.cinealta-mode .sony-tab.cinealta-tab{
+  width:100%;
+  min-height:37px;
+  height:auto;
+  display:flex;
+  justify-content:flex-start;
+  align-items:center;
+  padding:7px 10px 7px 12px;
+  border:0;
+  border-bottom:1px solid #252728;
+  background:#090a0a!important;
+  color:#b8bbbc;
+  opacity:1;
+  text-align:left;
+}
+.sony-screen.cinealta-mode .sony-tab.cinealta-tab.active{
+  background:#272a2b!important;
+  color:#fff;
+}
+.sony-screen.cinealta-mode .sony-tab.cinealta-tab.active::after{
+  content:"";
+  position:absolute;
+  top:0;bottom:0;left:0;right:auto;
+  width:4px;
+  background:var(--cine-accent);
+}
+.sony-screen.cinealta-mode .fx6-tab-label{
+  display:block;
+  min-width:0;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+  font-size:12.5px;
+  line-height:1.05;
+  font-weight:500;
+}
+.sony-screen.cinealta-mode .sony-groups{
+  background:#111314;
+  border-right:1px solid var(--cine-line);
+}
+.sony-screen.cinealta-mode .sony-group{
+  height:41px;
+  grid-template-columns:1fr;
+  padding:0 10px;
+  background:#111314;
+  color:#d0d2d2;
+  border-bottom:1px solid #2d3031;
+}
+.sony-screen.cinealta-mode .sony-group:hover{
+  background:#202324;
+}
+.sony-screen.cinealta-mode .sony-group.active{
+  background:var(--cine-accent);
+  color:#050606;
+}
+.sony-screen.cinealta-mode .group-num{
+  display:none;
+}
+.sony-screen.cinealta-mode .group-name{
+  padding:0;
+  font-size:13px;
+  font-weight:500;
+  letter-spacing:0;
+}
+.sony-screen.cinealta-mode .sony-items{
+  background:#1b1e1f;
+}
+.sony-screen.cinealta-mode .sony-item{
+  height:41px;
+  padding:0 12px;
+  background:#1b1e1f;
+  border-bottom:1px solid #383b3c;
+  color:#f0f1f1;
+}
+.sony-screen.cinealta-mode .sony-item-title{
+  font-size:13.5px;
+  font-weight:400;
+}
+.sony-screen.cinealta-mode .sony-item:hover,
+.sony-screen.cinealta-mode .sony-item.selected{
+  background:var(--cine-accent);
+  color:#050606;
+}
+.sony-screen.cinealta-mode .sony-item:hover .sony-item-right,
+.sony-screen.cinealta-mode .sony-item.selected .sony-item-right{
+  color:#050606;
+}
+.sony-screen.cinealta-mode .setting-titlebar{
+  height:42px;
+  padding:0 12px;
+  background:#080909;
+  border-bottom:1px solid var(--cine-line);
+  font-size:14px;
+}
+.sony-screen.cinealta-mode .sony-option{
+  height:42px;
+  padding:0 13px;
+  background:#242728;
+  border-bottom:1px solid #3c3f40;
+  color:#efefef;
+  font-size:13.5px;
+}
+.sony-screen.cinealta-mode .sony-option:first-of-type{
+  background:var(--cine-accent);
+  color:#050606;
+}
+.sony-screen.cinealta-mode .sony-no-options{
+  color:#c0c3c3;
+  font-size:13px;
+}
+.sony-screen.cinealta-mode .sony-footer{
+  height:42px;
+  background:#050606;
+  border-top:1px solid #414445;
+  color:#c3c5c5;
+  font-size:12px;
+}
+
+/* BURANO: Sony Cinema Line orange. */
+.sony-screen.burano-mode{--cine-accent:#ed8a17}
+
+/* VENICE 2: slightly more amber, close to the assistant-side Full Menu. */
+.sony-screen.venice2-mode{--cine-accent:#f19a18}
+.sony-screen.venice2-mode .sony-header::before{
+  content:"VENICE 2";
+  position:absolute;
+  left:48px;
+  top:4px;
+  color:#727778;
+  font-size:7px;
+  letter-spacing:.12em;
+  pointer-events:none;
+}
+.sony-screen.venice2-mode .sony-header{position:relative}
+.sony-screen.venice2-mode .sony-title{padding-top:7px}
+
+@media(max-width:760px){
+  .camera-buttons.camera-buttons-five{
+    grid-template-columns:repeat(3,minmax(0,1fr));
+  }
+  .sony-screen.cinealta-mode .sony-body{
+    grid-template-columns:104px 128px minmax(0,1fr);
+    min-height:330px;
+  }
+  .sony-screen.cinealta-mode .sony-tab.cinealta-tab{
+    min-height:34px;
+    padding:6px 7px 6px 8px;
+  }
+  .sony-screen.cinealta-mode .fx6-tab-label{font-size:9.5px}
+  .sony-screen.cinealta-mode .sony-group{height:37px;padding:0 7px}
+  .sony-screen.cinealta-mode .group-name{font-size:9.5px}
+  .sony-screen.cinealta-mode .sony-item{height:37px;padding:0 7px}
+  .sony-screen.cinealta-mode .sony-item-title{font-size:10px}
+}
+@media(max-width:460px){
+  .camera-buttons.camera-buttons-five{
+    grid-template-columns:repeat(2,minmax(0,1fr));
+  }
+  .sony-screen.cinealta-mode .sony-body{
+    grid-template-columns:84px 106px minmax(0,1fr);
+  }
+  .sony-screen.cinealta-mode .fx6-tab-label{font-size:8.5px}
+  .sony-screen.cinealta-mode .group-name{font-size:8.5px}
+  .sony-screen.cinealta-mode .sony-item-title{font-size:9px}
+}
