@@ -917,6 +917,23 @@ const FX6_OPTION_DB_VERIFIED={
   "Maintenance|Clock Set|12h/24h":["12h","24h"]
 };
 applyOptionDB(FX6_MENU,FX6_OPTION_DB_VERIFIED);
+
+/* ===== FX6 ORIGINAL-MENU ICON RECREATIONS — V5.3 ===== */
+const FX6_MENU_ICONS={
+  "User":'<svg viewBox="0 0 28 28" aria-hidden="true"><circle cx="9" cy="7.5" r="4" fill="currentColor"/><path d="M3.3 20.8c0-4 2.4-7.1 5.7-7.1s5.7 3.1 5.7 7.1v1.5H3.3z" fill="currentColor"/><path d="M17.2 14.4h7.2M17.2 18.6h7.2M17.2 22.8h5.4" stroke="currentColor" stroke-width="2.1" stroke-linecap="square"/></svg>',
+  "Shooting":'<svg viewBox="0 0 28 28" aria-hidden="true"><rect x="10.2" y="8.2" width="13.2" height="11.6" rx="1.2" fill="currentColor"/><path d="M3.1 10.3h4.6l2.5 2.3v2.8l-2.5 2.3H3.1z" fill="currentColor"/><rect x="4.7" y="8.1" width="3.5" height="2.4" rx=".6" fill="currentColor"/></svg>',
+  "Project":'<svg viewBox="0 0 28 28" aria-hidden="true"><path d="M5 7.2 20.7 2.6l2.2 4.1L7.1 11.2z" fill="currentColor"/><rect x="5" y="11.5" width="18" height="12.2" rx=".9" fill="currentColor"/><path d="M8 15.4h11M8 18.4h11M8 21.4h7.8" stroke="var(--fx6-icon-cut,#080808)" stroke-width="1.6"/></svg>',
+  "Paint/Look":'<svg viewBox="0 0 28 28" aria-hidden="true"><rect x="3.5" y="4.2" width="17.2" height="19.4" rx=".5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M6.2 20.5c3-7 5.4-11.3 11.6-13.4" fill="none" stroke="currentColor" stroke-width="2.5"/><rect x="22.1" y="8.2" width="2.8" height="11.7" fill="currentColor"/><rect x="20.6" y="12.1" width="5.8" height="3.1" fill="currentColor"/></svg>',
+  "TC/Media":'<svg viewBox="0 0 28 28" aria-hidden="true"><rect x="3.2" y="4.2" width="18.2" height="11.4" rx=".8" fill="currentColor"/><text x="12.3" y="11.8" text-anchor="middle" font-size="5.7" font-family="Arial,Helvetica,sans-serif" font-weight="700" fill="var(--fx6-icon-cut,#080808)">00:00</text><path d="M6.6 17.7h11v6.1h-11z" fill="currentColor"/><path d="m3.5 20.7 4.1-3.2v6.4z" fill="currentColor"/></svg>',
+  "Monitoring":'<svg viewBox="0 0 28 28" aria-hidden="true"><rect x="3.4" y="6.1" width="16.5" height="15.8" rx=".7" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M8.2 10.1h7.2v7.8H8.2z" fill="currentColor"/><path d="M19.9 14h5.1M22.6 11.5 25 14l-2.4 2.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square" stroke-linejoin="miter"/></svg>',
+  "Audio":'<svg viewBox="0 0 28 28" aria-hidden="true"><path d="M17 3.6v14.2a4 4 0 1 1-2.2-3.6V7.3l8.4-2.4v11a4 4 0 1 1-2.2-3.6V3z" fill="currentColor"/></svg>',
+  "Thumbnail":'<svg viewBox="0 0 28 28" aria-hidden="true"><rect x="3.7" y="3.7" width="20.6" height="20.6" fill="none" stroke="currentColor" stroke-width="2"/><rect x="4.8" y="4.8" width="8.2" height="8.2" fill="currentColor"/><rect x="15" y="4.8" width="8.2" height="8.2" fill="var(--fx6-icon-cut,#080808)"/><rect x="4.8" y="15" width="8.2" height="8.2" fill="var(--fx6-icon-cut,#080808)"/><rect x="15" y="15" width="8.2" height="8.2" fill="currentColor"/></svg>',
+  "Technical":'<svg viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="10.6" fill="currentColor"/><path d="m8.2 19.8 5.2-5.2a4.7 4.7 0 0 1 5.8-6l-2.8 2.8 1.1 2.1 2.2 1 2.7-2.8a4.7 4.7 0 0 1-6 5.9l-5.2 5.2z" fill="var(--fx6-icon-cut,#080808)"/></svg>',
+  "Network":'<svg viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="10.6" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M3.9 14h20.2M5.7 9.2h16.6M5.7 18.8h16.6M14 3.4c3.1 2.9 4.8 6.4 4.8 10.6S17.1 21.7 14 24.6M14 3.4C10.9 6.3 9.2 9.8 9.2 14s1.7 7.7 4.8 10.6" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>',
+  "Maintenance":'<svg viewBox="0 0 28 28" aria-hidden="true"><path d="m14 2.6 2.3 2.6 3.4-.7 1.1 3.2 3.3 1 .1 3.5 2.7 2-1.7 3 1.7 3-2.7 2-.1 3.5-3.3 1-1.1 3.2-3.4-.7-2.3 2.6-2.3-2.6-3.4.7-1.1-3.2-3.3-1-.1-3.5-2.7-2 1.7-3-1.7-3 2.7-2 .1-3.5 3.3-1 1.1-3.2 3.4.7z" fill="currentColor" transform="scale(.82) translate(3.1 3.1)"/><circle cx="14" cy="14" r="4.1" fill="var(--fx6-icon-cut,#080808)"/></svg>'
+};
+function fx6MenuIcon(title){return FX6_MENU_ICONS[title]||''}
+
 const CAMERA_META={
   FX3:{label:"FX3",firmware:"7.02",menu:FX3_MENU,visual:"alpha"},
   FX30:{label:"FX30",firmware:"6.01",menu:FX30_MENU,visual:"alpha"},
@@ -981,9 +998,15 @@ function switchCamera(name){
 document.querySelectorAll('[data-camera]').forEach(btn=>btn.addEventListener('click',()=>switchCamera(btn.dataset.camera)));
 
 function renderTabs(){
-  tabRail.innerHTML=MENU.map((tab,i)=>(currentCamera==='FX6'||CAMERA_META[currentCamera].visual==='cinealta')
-    ? `<button class="sony-tab fx6-tab cinealta-tab ${i===state.tab?'active':''}" data-tab="${i}" data-tab-title="${tab.title}" title="${tab.title}"><span class="fx6-tab-label">${tab.title}</span></button>`
-    : `<button class="sony-tab ${i===state.tab?'active':''}" data-tab="${i}" data-tab-title="${tab.title}" title="${tab.title}" style="background:${TAB_COLORS[tab.title]||'#444'}">${iconForTab(tab)}</button>`).join('');
+  tabRail.innerHTML=MENU.map((tab,i)=>{
+    if(currentCamera==='FX6'){
+      return `<button class="sony-tab fx6-tab ${i===state.tab?'active':''}" data-tab="${i}" data-tab-title="${tab.title}" title="${tab.title}"><span class="fx6-menu-icon">${fx6MenuIcon(tab.title)}</span><span class="fx6-tab-label">${tab.title}</span></button>`;
+    }
+    if(CAMERA_META[currentCamera].visual==='cinealta'){
+      return `<button class="sony-tab cinealta-tab ${i===state.tab?'active':''}" data-tab="${i}" data-tab-title="${tab.title}" title="${tab.title}"><span class="fx6-tab-label">${tab.title}</span></button>`;
+    }
+    return `<button class="sony-tab ${i===state.tab?'active':''}" data-tab="${i}" data-tab-title="${tab.title}" title="${tab.title}" style="background:${TAB_COLORS[tab.title]||'#444'}">${iconForTab(tab)}</button>`;
+  }).join('');
   tabRail.querySelectorAll('[data-tab]').forEach(btn=>btn.addEventListener('click',()=>switchTab(+btn.dataset.tab)));
 }
 function renderGroups(){
@@ -1157,7 +1180,7 @@ setTheme(localStorage.getItem('bos-fx3-theme')||'light');
 
 document.querySelector('[data-action="home"]').addEventListener('click',()=>switchTab(shootingIndex));
 render();
-if('serviceWorker'in navigator)navigator.serviceWorker.register('./sw.js?v=5.2').catch(()=>{});
+if('serviceWorker'in navigator)navigator.serviceWorker.register('./sw.js?v=5.3').catch(()=>{});
 
 const projectContactBtn=document.getElementById('projectContactBtn');
 const projectDialog=document.getElementById('projectDialog');
