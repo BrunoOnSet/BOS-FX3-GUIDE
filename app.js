@@ -646,7 +646,7 @@ const tabRail=$('#tabRail'),groupRail=$('#groupRail'),itemPane=$('#itemPane'),si
 
 const TAB_COLORS={"My Menu":"#343434","Main":"#474747","Shooting":"#df1748","Exposure/Color":"#e1178c","Focus":"#67408e","Playback":"#126c9f","Network":"#287438","Setup":"#79591d"};
 let shootingIndex=Math.max(0,MENU.findIndex(t=>t.title==="Shooting"));
-let state={tab:shootingIndex,group:0,nodePath:[],selected:null,settingScreen:false,infoOpen:false};
+let state={tab:shootingIndex,group:0,nodePath:[],selected:null,optionSelected:null,settingScreen:false,infoOpen:false};
 
 function currentTab(){return MENU[state.tab]}
 function topGroups(){return currentTab().children||[]}
@@ -684,7 +684,7 @@ function switchCamera(name){
   MENU=CAMERA_META[name].menu;
   FLAT=flatten(MENU);
   shootingIndex=Math.max(0,MENU.findIndex(t=>t.title==="Shooting"));
-  state={tab:shootingIndex,group:0,nodePath:[],selected:null,settingScreen:false,infoOpen:false};
+  state={tab:shootingIndex,group:0,nodePath:[],selected:null,optionSelected:null,settingScreen:false,infoOpen:false};
   hideGuide();
   searchInput.value='';
   searchResults.classList.add('hidden');
@@ -706,6 +706,14 @@ function renderGroups(){
   groupRail.innerHTML=groups.map((g,i)=>`<button class="sony-group ${i===state.group?'active':''}" data-group="${i}"><span class="group-num">${i+1}</span><span class="group-name">${g.title}</span></button>`).join('');
   groupRail.querySelectorAll('[data-group]').forEach(btn=>btn.addEventListener('click',()=>selectGroup(+btn.dataset.group)));
 }
+function optionLabel(o){return typeof o==="string"?o:(o?.label??String(o??""))}
+function optionDescription(setting,o){
+  const label=optionLabel(o);
+  if(typeof o==="object"&&o?.description)return o.description;
+  if(setting?.optionInfo&&setting.optionInfo[label])return setting.optionInfo[label];
+  return "Valeur « "+label+" » disponible pour le réglage « "+(setting?.title||"")+" ».";
+}
+function optionSearchText(options){return (options||[]).map(optionLabel).join(" ")}
 function renderItems(){
   const groups=topGroups();
   const counterTotal=Math.max(1,groups.length);
@@ -715,7 +723,13 @@ function renderItems(){
   if(state.settingScreen&&state.selected){
     const x=state.selected;
     const options=x.options||[];
-    itemPane.innerHTML=`<div class="sony-setting-view"><div class="setting-titlebar">${x.title}</div>${options.length?options.map((o,i)=>`<div class="sony-option"><span class="radio"></span><span>${o}</span></div>`).join(''):`<div class="sony-no-options">${x.description||'This item opens a dedicated setting or execution screen on the camera.'}</div>`}</div>`;
+    itemPane.innerHTML=`<div class="sony-setting-view"><div class="setting-titlebar">${x.title}</div>${options.length?options.map((o,i)=>`<button class="sony-option sony-option-btn ${state.optionSelected===i?'selected-option':''}" data-option="${i}"><span class="radio"></span><span>${optionLabel(o)}</span></button>`).join(''):`<div class="sony-no-options">${x.description||'This item opens a dedicated setting or execution screen on the camera.'}</div>`}</div>`;
+    itemPane.querySelectorAll('[data-option]').forEach(btn=>btn.addEventListener('click',()=>{
+      const i=+btn.dataset.option;
+      state.optionSelected=i;
+      renderItems();
+      showOptionGuide(x,options[i]);
+    }));
   }else{
     const items=currentItems();
     itemPane.innerHTML=items.length?items.map((x,i)=>`<button class="sony-item ${state.selected===x?'selected':''}" data-item="${i}"><span class="sony-item-title">${x.title}</span><span class="sony-item-right">${x.type==='node'?'<span class="sony-sub-arrow">›</span>':''}</span></button>`).join(''):'<div class="sony-empty-items">No menu item.</div>';
@@ -742,7 +756,7 @@ function selectItem(x){
     showGuide(x);
     return;
   }
-  state.selected=x;state.infoOpen=false;hideGuide();
+  state.selected=x;state.optionSelected=null;state.infoOpen=false;hideGuide();
   state.settingScreen=!!(x.options&&x.options.length);
   render();
   showGuide(x);
@@ -760,7 +774,7 @@ simMenu.addEventListener('click',resetMenu);
 function noteStorageKey(path){return 'bos-menu-note::'+currentCamera+'::'+path}
 function showGuide(x){
   if(!x)return;
-  const opts=x.options?.length?`<div class="guide-section">OPTIONS / LOGIQUE</div><div class="guide-options">${x.options.map(o=>`<span class="guide-option">${o}</span>`).join('')}</div>`:'';
+  const opts=x.options?.length?`<div class="guide-section">OPTIONS / LOGIQUE</div><div class="guide-options">${x.options.map(o=>`<span class="guide-option">${optionLabel(o)}</span>`).join('')}</div>`:'';
   const real=x.realPath||x.path||pathParts().join(' → ');
   const note=x.note?`<div class="guide-section">À RETENIR</div><div class="guide-description">${x.note}</div>`:'';
   const storageKey=noteStorageKey(real);
@@ -784,6 +798,30 @@ function showGuide(x){
     },220);
   });
 }
+function showOptionGuide(setting,option){
+  if(!setting||option==null)return;
+  const label=optionLabel(option);
+  const real=setting.realPath||setting.path||pathParts().join(" → ");
+  const optionPath=real+" → "+label;
+  const storageKey=noteStorageKey(optionPath);
+  infoPanel.innerHTML=`<button class="guide-close" id="guideClose">FERMER</button><div class="guide-kicker">BOS GUIDE · ${currentCamera} · OPTION</div><h2>${label}</h2><div class="guide-description">${optionDescription(setting,option)}</div><div class="guide-section">RÉGLAGE</div><div class="guide-description">${setting.title} — ${setting.description||""}</div><div class="personal-note"><div class="personal-note-head"><span class="personal-note-title">NOTES</span><span class="personal-note-status" id="noteStatus">Sauvegarde automatique</span></div><textarea id="personalNote" class="personal-note-input" rows="4" placeholder="Ajouter une note personnelle sur cette valeur…"></textarea></div><div class="guide-path"><strong>MENU PATH</strong><br>${real}<br><strong>VALUE</strong><br>${label}</div><a class="sony-source" href="${setting.source||'https://helpguide.sony.net/'}" target="_blank" rel="noopener">SOURCE SONY ↗</a>`;
+  infoPanel.classList.remove("hidden");state.infoOpen=true;
+  $("#guideClose").addEventListener("click",hideGuide);
+  const noteInput=$("#personalNote"),noteStatus=$("#noteStatus");
+  try{noteInput.value=localStorage.getItem(storageKey)||""}catch(_){}
+  let saveTimer=null;
+  noteInput.addEventListener("input",()=>{
+    noteStatus.textContent="Enregistrement…";
+    clearTimeout(saveTimer);
+    saveTimer=setTimeout(()=>{
+      try{
+        const value=noteInput.value;
+        if(value.trim())localStorage.setItem(storageKey,value); else localStorage.removeItem(storageKey);
+        noteStatus.textContent="Enregistré";
+      }catch(_){noteStatus.textContent="Non enregistré"}
+    },220);
+  });
+}
 function hideGuide(){infoPanel.classList.add('hidden');state.infoOpen=false}
 simInfo.addEventListener('click',()=>showGuide(state.selected));
 
@@ -804,7 +842,7 @@ function doSearch(q){
   if(!q){searchResults.classList.add('hidden');searchResults.innerHTML='';return}
   const terms=q.split(/\s+/).filter(Boolean);
   const hits=FLAT.map(e=>{
-    const hay=normalize([e.x.title,e.x.description,e.x.path,e.x.realPath,(e.x.options||[]).join(' ')].join(' '));
+    const hay=normalize([e.x.title,e.x.description,e.x.path,e.x.realPath,optionSearchText(e.x.options)].join(' '));
     return {e,ok:terms.every(t=>hay.includes(t)),score:terms.reduce((s,t)=>s+(normalize(e.x.title).includes(t)?6:0)+(normalize(e.x.realPath||e.x.path).includes(t)?3:0)+(hay.includes(t)?1:0),0)};
   }).filter(r=>r.ok).sort((a,b)=>b.score-a.score).slice(0,60);
   searchResults.classList.remove('hidden');
@@ -832,7 +870,7 @@ setTheme(localStorage.getItem('bos-fx3-theme')||'light');
 
 document.querySelector('[data-action="home"]').addEventListener('click',()=>switchTab(shootingIndex));
 render();
-if('serviceWorker'in navigator)navigator.serviceWorker.register('./sw.js?v=5.1').catch(()=>{});
+if('serviceWorker'in navigator)navigator.serviceWorker.register('./sw.js?v=5.2').catch(()=>{});
 
 const projectContactBtn=document.getElementById('projectContactBtn');
 const projectDialog=document.getElementById('projectDialog');
