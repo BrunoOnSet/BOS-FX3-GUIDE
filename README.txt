@@ -1,16 +1,24 @@
-BOS FX3 SIM V3.4
+BOS — SIMULATEUR DE MENU V4.0
 
-Simulateur pédagogique du menu Sony FX3, destiné à l'entraînement. L'interface extérieure reprend la direction artistique de BOS LIGHT.
-- Interface visuelle très proche de la logique du menu FX3
-- Menus et chemins en anglais
-- Explications BOS en français affichées automatiquement à la sélection d’un réglage
-- Le bouton ? INFO reste disponible pour rouvrir une fiche fermée
-- Recherche globale
-- Base Movie / S&Q
-- Source de structure : Sony Help Guide
+Application pédagogique Bruno OnSet pour l’entraînement aux menus caméra.
+
+Caméras :
+- Sony FX3 — firmware de référence 7.02
+- Sony FX30 — firmware de référence 6.01
+- Sony FX6 — firmware de référence 6.02
+
+Principes :
+- FX3 et FX30 utilisent leur logique officielle Menu tab → Menu group → Menu item.
+- FX6 utilise sa logique Full Menu professionnelle : User, Shooting, Project, Paint/Look, TC/Media, Monitoring, Audio, Thumbnail, Technical, Network, Maintenance.
+- Menus et chemins en anglais.
+- Explications en français.
+- Recherche propre à la caméra sélectionnée.
+- Notes personnelles persistantes et séparées par caméra + chemin complet.
+- Interface extérieure basée sur BOS LIGHT.
+
+Sources de structure :
+- FX3 Help Guide Sony
+- FX30 Help Guide Sony
+- FX6 Operating Instructions Software Version 6.0 + firmware 6.02 pour les ajouts récents.
 
 Projet indépendant, non affilié à Sony.
-
-- Notes personnelles par réglage, groupe et sous-menu, sauvegardées localement dans le navigateur.
-
-- Bouton « Parler de votre tournage » aligné exactement sur BOS LIGHT (CTA, icône clap et dialogue de contact).
