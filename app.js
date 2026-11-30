@@ -966,10 +966,16 @@ const tabRail=$('#tabRail'),groupRail=$('#groupRail'),itemPane=$('#itemPane'),si
 
 const TAB_COLORS={"My Menu":"#343434","Main":"#474747","Shooting":"#df1748","Exposure/Color":"#e1178c","Focus":"#67408e","Playback":"#126c9f","Network":"#287438","Setup":"#79591d"};
 let shootingIndex=Math.max(0,MENU.findIndex(t=>t.title==="Shooting"));
-let state={tab:shootingIndex,group:0,nodePath:[],selected:null,optionSelected:null,settingScreen:false,infoOpen:false,veniceGroupOpen:false};
+let state={tab:shootingIndex,group:0,nodePath:[],selected:null,optionSelected:null,settingScreen:false,infoOpen:false,veniceGroupOpen:false,buranoGroupOpen:false};
 
 function currentTab(){return MENU[state.tab]}
-function topGroups(){return currentTab().children||[]}
+function topGroups(){
+  const groups=currentTab().children||[];
+  if(currentCamera==='BURANO'&&currentTab()?.title==='User'&&groups.length===1&&groups[0]?.title==='User Menu'){
+    return groups[0].children||[];
+  }
+  return groups;
+}
 function currentGroup(){return topGroups()[Math.min(state.group,Math.max(0,topGroups().length-1))]}
 function currentNode(){return state.nodePath.length?state.nodePath[state.nodePath.length-1]:currentGroup()}
 function currentItems(){return currentNode()?.children||[]}
@@ -997,6 +1003,7 @@ function updateCameraChrome(){
   screen?.classList.toggle('burano-mode',currentCamera==='BURANO');
   screen?.classList.toggle('venice2-mode',currentCamera==='VENICE2');
   screen?.classList.toggle('venice2-detail-open',currentCamera==='VENICE2'&&!!state.veniceGroupOpen);
+  screen?.classList.toggle('burano-detail-open',currentCamera==='BURANO'&&!!state.buranoGroupOpen);
 }
 function switchCamera(name){
   if(!CAMERA_META[name])return;
@@ -1005,7 +1012,7 @@ function switchCamera(name){
   MENU=CAMERA_META[name].menu;
   FLAT=flatten(MENU);
   shootingIndex=Math.max(0,MENU.findIndex(t=>t.title==="Shooting"));
-  state={tab:shootingIndex,group:0,nodePath:[],selected:null,optionSelected:null,settingScreen:false,infoOpen:false,veniceGroupOpen:false};
+  state={tab:shootingIndex,group:0,nodePath:[],selected:null,optionSelected:null,settingScreen:false,infoOpen:false,veniceGroupOpen:false,buranoGroupOpen:false};
   hideGuide();
   searchInput.value='';
   searchResults.classList.add('hidden');
@@ -1039,6 +1046,9 @@ function renderGroups(){
   if(currentCamera==='VENICE2'){
     groupRail.innerHTML=`<div class="venice2-pane-head"><span>${currentTab()?.title||''}</span><span class="venice2-page-no">1</span></div>`+
       groups.map((g,i)=>`<button class="sony-group ${state.veniceGroupOpen&&i===state.group?'active':''}" data-group="${i}"><span class="group-name">${g.title}</span></button>`).join('');
+  }else if(currentCamera==='BURANO'){
+    groupRail.innerHTML=`<div class="burano-pane-head"><span>${currentTab()?.title||''}</span><span class="burano-page-no">${state.tab}</span></div>`+
+      groups.map((g,i)=>`<button class="sony-group ${state.buranoGroupOpen&&i===state.group?'active':''}" data-group="${i}"><span class="group-name">${g.title}</span></button>`).join('');
   }else{
     groupRail.innerHTML=groups.map((g,i)=>`<button class="sony-group ${i===state.group?'active':''}" data-group="${i}"><span class="group-num">${i+1}</span><span class="group-name">${g.title}</span></button>`).join('');
   }
@@ -1068,6 +1078,14 @@ function renderItems(){
     return;
   }
 
+  if(currentCamera==='BURANO'&&!state.buranoGroupOpen){
+    itemPane.innerHTML='';
+    simBack.disabled=true;
+    simInfo.disabled=true;
+    breadcrumb.textContent=pathParts().slice(0,2).join(' → ');
+    return;
+  }
+
   if(state.settingScreen&&state.selected){
     const x=state.selected;
     const options=x.options||[];
@@ -1083,19 +1101,23 @@ function renderItems(){
     itemPane.innerHTML=items.length?items.map((x,i)=>`<button class="sony-item ${state.selected===x?'selected':''}" data-item="${i}"><span class="sony-item-title">${x.title}</span><span class="sony-item-right">${x.type==='node'?'<span class="sony-sub-arrow">›</span>':''}</span></button>`).join(''):'<div class="sony-empty-items">No menu item.</div>';
     itemPane.querySelectorAll('[data-item]').forEach(btn=>btn.addEventListener('click',()=>selectItem(currentItems()[+btn.dataset.item])));
   }
-  simBack.disabled=currentCamera==='VENICE2'?!state.veniceGroupOpen:(!state.settingScreen&&state.nodePath.length===0);
+  simBack.disabled=currentCamera==='VENICE2'?!state.veniceGroupOpen:(currentCamera==='BURANO'?!state.buranoGroupOpen:(!state.settingScreen&&state.nodePath.length===0));
   simInfo.disabled=!state.selected;
   breadcrumb.textContent=pathParts().join(' → ');
 }
 function render(){updateCameraChrome();renderTabs();renderGroups();renderItems()}
 
 function switchTab(i){
-  state.tab=i;state.group=0;state.nodePath=[];state.selected=null;state.settingScreen=false;state.infoOpen=false;state.veniceGroupOpen=false;
+  state.tab=i;state.group=0;state.nodePath=[];state.selected=null;state.settingScreen=false;state.infoOpen=false;state.veniceGroupOpen=false;state.buranoGroupOpen=false;
   hideGuide();render();
 }
 function selectGroup(i){
   state.group=i;state.nodePath=[];state.selected=null;state.settingScreen=false;state.infoOpen=false;
   if(currentCamera==='VENICE2')state.veniceGroupOpen=true;
+  if(currentCamera==='BURANO'){
+    const g=topGroups()[i];
+    state.buranoGroupOpen=!!(g&&g.children&&g.children.length);
+  }
   hideGuide();render();
   if(currentGroup())showGuide(currentGroup());
 }
@@ -1113,10 +1135,11 @@ function selectItem(x){
 function goBack(){
   if(state.settingScreen){state.settingScreen=false;render();return}
   if(state.nodePath.length){state.nodePath.pop();state.selected=null;state.infoOpen=false;hideGuide();render();return}
-  if(currentCamera==='VENICE2'&&state.veniceGroupOpen){state.veniceGroupOpen=false;state.selected=null;state.infoOpen=false;hideGuide();render();}
+  if(currentCamera==='VENICE2'&&state.veniceGroupOpen){state.veniceGroupOpen=false;state.selected=null;state.infoOpen=false;hideGuide();render();return}
+  if(currentCamera==='BURANO'&&state.buranoGroupOpen){state.buranoGroupOpen=false;state.selected=null;state.infoOpen=false;hideGuide();render();}
 }
 function resetMenu(){
-  state.nodePath=[];state.selected=null;state.settingScreen=false;state.infoOpen=false;state.veniceGroupOpen=false;hideGuide();render();
+  state.nodePath=[];state.selected=null;state.settingScreen=false;state.infoOpen=false;state.veniceGroupOpen=false;state.buranoGroupOpen=false;hideGuide();render();
 }
 simBack.addEventListener('click',goBack);
 simMenu.addEventListener('click',resetMenu);
@@ -1220,7 +1243,7 @@ setTheme(localStorage.getItem('bos-fx3-theme')||'light');
 
 document.querySelector('[data-action="home"]').addEventListener('click',()=>switchTab(shootingIndex));
 render();
-if('serviceWorker'in navigator)navigator.serviceWorker.register('./sw.js?v=5.8').catch(()=>{});
+if('serviceWorker'in navigator)navigator.serviceWorker.register('./sw.js?v=5.9').catch(()=>{});
 
 const projectContactBtn=document.getElementById('projectContactBtn');
 const projectDialog=document.getElementById('projectDialog');
