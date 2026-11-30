@@ -1,5 +1,5 @@
-const CACHE='bos-menu-sim-v5-3';
-const ASSETS=['./','./index.html','./styles.css?v=5.3','./app.js?v=5.3','./manifest.webmanifest?v=5.3','./icon-192.png','./icon-512.png','./apple-touch-icon.png','./favicon-32.png'];
+const CACHE='bos-menu-sim-v5-4';
+const ASSETS=['./','./index.html','./styles.css?v=5.4','./app.js?v=5.4','./manifest.webmanifest?v=5.4','./icon-192.png','./icon-512.png','./apple-touch-icon.png','./favicon-32.png'];
 self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil(caches.open(CACHE).then(c=>c.addAll(ASSETS)))});
 self.addEventListener('activate',e=>e.waitUntil((async()=>{for(const k of await caches.keys())if(k!==CACHE)await caches.delete(k);await self.clients.claim()})()));
 self.addEventListener('fetch',e=>{if(e.request.method!=='GET')return;e.respondWith((async()=>{try{const r=await fetch(e.request,{cache:'no-store'});const c=await caches.open(CACHE);c.put(e.request,r.clone());return r}catch(_){return(await caches.match(e.request))||(await caches.match('./index.html'))}})())});
