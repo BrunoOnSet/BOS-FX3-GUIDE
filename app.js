@@ -630,6 +630,26 @@ const VENICE2_MENU=stampPaths([
   ],"Maintenance.")
 ],"VENICE 2",sonySourceVENICE2);
 
+/* ===== VERIFIED SELECTABLE VALUES — FX6 / BURANO ===== */
+const optRange=(label,description)=>[{label,description,range:true}];
+const intRange=(a,b,step=1,suffix="")=>{const out=[];for(let n=a;n<=b;n+=step)out.push(String(n)+suffix);return out};
+const signedIntRange=(a,b)=>{const out=[];for(let n=a;n<=b;n++)out.push(n>0?"+"+n:String(n));return out};
+const quarterRange=(max,min)=>{const out=[];for(let n=max;n>=min-0.001;n-=0.25){const v=Math.round(n*100)/100;out.push(v===0?"±0":(v>0?"+":"")+String(v))}return out};
+const SHUTTER_SPEEDS=["64F","32F","16F","8F","7F","6F","5F","4F","3F","2F","1.2F(1/50)","1/24","1/25","1/30","1/32","1/33","1/40","1/48","1/50","1/60","1/96","1/100","1/120","1/125","1/250","1/500","1/1000","1/2000","1/4000","1/8000"];
+const SHUTTER_ANGLES=["64F","32F","16F","8F","7F","6F","5F","4F","3F","2F","360.0°","300.0°","270.0°","240.0°","216.0°","210.0°","180.0°","172.8°","150.0°","144.0°","120.0°","90.0°","86.4°","72.0°","45.0°","30.0°","22.5°","11.25°","5.6°"];
+const FOCAL_LENGTHS=["8mm","9mm","10mm","11mm","12mm","13mm","14mm","15mm","16mm","17mm","18mm","19mm","20mm","21mm","24mm","25mm","28mm","30mm","32mm","35mm","40mm","45mm","50mm","55mm","60mm","70mm","75mm","80mm","85mm","90mm","100mm","105mm","120mm","135mm","150mm","180mm","200mm","210mm","250mm","300mm","350mm","400mm","450mm","500mm","600mm","800mm","1000mm"];
+const BURANO_ISO=["ISO 320","ISO 400","ISO 500","ISO 640","ISO 800","ISO 1000","ISO 1250","ISO 1600","ISO 2000","ISO 2500","ISO 3200","ISO 4000","ISO 5000","ISO 6400","ISO 8000","ISO 10000","ISO 12800","ISO 16000","ISO 20000","ISO 25600","-3dB","-2dB","-1dB","0dB","1dB","2dB","3dB","4dB","5dB","6dB","7dB","8dB","9dB","10dB","11dB","12dB","13dB","14dB","15dB","16dB","17dB","18dB"];
+const BURANO_EI=["200EI / 4.0E","250EI / 4.3E","320EI / 4.7E","400EI / 5.0E","500EI / 5.3E","640EI / 5.7E","800EI / 6.0E","1000EI / 6.3E","1250EI / 6.7E","1600EI / 7.0E","2000EI / 7.3E","2500EI / 7.7E","3200EI / 8.0E","4000EI / 6.3E","5000EI / 6.7E","6400EI / 7.0E","8000EI / 7.3E","10000EI / 7.7E","12800EI / 8.0E"];
+const FX6_EI=["200EI / 4.0E","250EI / 4.3E","320EI / 4.7E","400EI / 5.0E","500EI / 5.3E","640EI / 5.7E","800EI / 6.0E","1000EI / 6.3E","1250EI / 6.7E","1600EI / 7.0E","2000EI / 7.3E","2500EI / 7.7E","3200EI / 8.0E","4000EI / 4.3E","5000EI / 4.7E","6400EI / 5.0E","8000EI / 5.3E","10000EI / 5.7E","12800EI / 6.0E","16000EI / 6.3E","20000EI / 6.7E","25600EI / 7.0E","32000EI / 7.3E","40000EI / 7.7E","51200EI / 8.0E"];
+function findMenuItem(menu,path){
+  const parts=path.split("|"); let nodes=menu,found=null;
+  for(const part of parts){found=(nodes||[]).find(x=>x.title===part);if(!found)return null;nodes=found.children||[]}
+  return found;
+}
+function setMenuOptions(menu,path,options,info=null){const item=findMenuItem(menu,path);if(!item)return;item.options=options;if(info)item.optionInfo=info}
+function applyOptionDB(menu,db){for(const [path,spec] of Object.entries(db)){if(Array.isArray(spec))setMenuOptions(menu,path,spec);else setMenuOptions(menu,path,spec.options||[],spec.info||null)}}
+const shutterModeInfo={"Speed":"Règle l’obturateur en temps d’exposition (fractions de seconde ou valeurs en frames).","Angle":"Règle l’obturateur en angle. 180° correspond à une exposition d’environ la moitié de la durée d’une image."};
+const focusAreaInfo={"Wide":"La caméra recherche le sujet sur une large zone de l’image.","Zone":"La caméra recherche automatiquement un point de mise au point dans la zone définie.","Flexible Spot":"La mise au point se fait sur une position précise choisie dans l’image."};
 const CAMERA_META={
   FX3:{label:"FX3",firmware:"7.02",menu:FX3_MENU,visual:"alpha"},
   FX30:{label:"FX30",firmware:"6.01",menu:FX30_MENU,visual:"alpha"},
