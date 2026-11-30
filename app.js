@@ -275,11 +275,33 @@ function fx6Group(name,items,description=""){
 }
 const FX6_MENU=stampPaths([
   T("User","star",[
-    fx6Group("User Menu",[["Base Setting","Raccourci vers les réglages de base."],["Focus","Raccourci vers les réglages de focus."],["S&Q Motion","Raccourci S&Q."],["LUT On/Off","Raccourci LUT."],["Simul Rec","Raccourci enregistrement simultané."],["Proxy Rec","Raccourci proxy."],["Interval Rec","Raccourci intervalle."],["Assignable Button","Boutons assignables."],["Assignable Dial","Molette assignable."],["Multi Function Dial","Molette multifonction."],["All File","Fichier de configuration complet."],["Clip Name Format","Format du nom de clip."],["Format Media","Formatage média."],["VF Setting","Réglages viseur."],["Zebra","Zebra."],["Zoom","Zoom."],["Menu Settings","Réglages du menu."]])
+    N("User Menu",[
+      S("Base Setting","Raccourci vers Project > Base Setting."),
+      S("Focus","Raccourci vers Shooting > Focus."),
+      S("S&Q Motion","Raccourci vers Shooting > S&Q Motion."),
+      S("LUT On/Off","Raccourci vers Shooting > LUT On/Off."),
+      S("Simul Rec","Raccourci vers Project > Simul Rec."),
+      S("Proxy Rec","Raccourci vers Project > Proxy Rec."),
+      S("Interval Rec","Raccourci vers Project > Interval Rec."),
+      S("Assignable Button","Raccourci vers Project > Assignable Button."),
+      S("Assignable Dial","Raccourci vers Project > Assignable Dial."),
+      S("Multi Function Dial","Raccourci vers Project > Multi Function Dial."),
+      S("All File","Raccourci vers Project > All File."),
+      S("Clip Name Format","Raccourci vers TC/Media > Clip Name Format."),
+      S("Format Media","Raccourci vers TC/Media > Format Media."),
+      S("VF Setting","Raccourci vers Monitoring > VF Setting."),
+      S("Zebra","Raccourci vers Monitoring > Zebra."),
+      S("Zoom","Raccourci vers Technical > Zoom."),
+      S("Menu Settings","Raccourci vers Technical > Menu Settings."),
+      N("Edit User Menu",[
+        S("Add Item","Ajoute un élément au menu User."),
+        S("Customize Reset","Restaure les éléments du menu User aux réglages d’usine."),
+        S("Delete","Supprime l’élément User sélectionné."),
+        S("Move","Déplace l’élément User sélectionné."),
+        S("Edit Sub Item","Modifie les sous-éléments enregistrés pour l’élément User sélectionné.")
+      ],"Ouvre l’écran Edit User au niveau supérieur, comme sur la FX6.")
+    ],"Menu utilisateur configurable.")
   ],"Menu utilisateur configurable."),
-  T("Edit User","gear",[
-    fx6Group("Edit User",[["Add Item","Ajoute un élément au menu User."],["Customize Reset","Restaure le menu User d’usine."]])
-  ],"Édition du menu User."),
   T("Shooting","camera",[
     fx6Group("ISO/Gain/EI",[["Mode","Choisit ISO ou dB.",["ISO","dB"]],["ISO/Gain<H>","Valeur H."],["ISO/Gain<M>","Valeur M."],["ISO/Gain<L>","Valeur L."],["Exposure Index<H>","EI H."],["Exposure Index<M>","EI M."],["Exposure Index<L>","EI L."],["Shockless Gain","Gain sans saut.",["On","Off"]],["Base Sensitivity","Sensibilité de base.",["High","Low"]],["Base ISO","ISO de base.",["ISO 800","ISO 12800"]]]),
     fx6Group("ND Filter",[["Display Mode","Mode d’affichage ND.",["Optical Density","Transmittance"]],["Preset1","Valeur ND preset 1."],["Preset2","Valeur ND preset 2."],["Preset3","Valeur ND preset 3."]]),
@@ -401,8 +423,18 @@ const cineItems=(names,description="")=>names.map(name=>S(name,description||("R�
 const cineGroup=(name,names,description="")=>N(name,cineItems(names),description||("Sous-menu "+name+"."));
 
 const BURANO_MENU=stampPaths([
-  T("User","star",[cineGroup("User Menu",["Focus","Auto Exposure","Noise Suppression","Image Stabilization","Rec Format","Assignable Button","Multi Function Dial","All File","User File","Base Look","Clip Name Format","Format Media","De-Squeeze","Marker","LCD Monitor Setting","Peaking","Zebra","Menu Settings","Lens","APR"],"Menu User configuré d’usine ; jusqu’à 20 éléments peuvent être enregistrés.")],"Menu utilisateur."),
-  T("Edit User","gear",[cineGroup("Edit User",["Add Item","Customize Reset","Delete","Move","Edit Sub Item"],"Édition du menu User.")],"Édition du menu User."),
+  T("User","star",[
+    N("User Menu",[
+      ...cineItems(["Focus","Auto Exposure","Noise Suppression","Image Stabilization","Rec Format","Assignable Button","Multi Function Dial","All File","User File","Base Look","Clip Name Format","Format Media","De-Squeeze","Marker","LCD Monitor Setting","Peaking","Zebra","Menu Settings","Lens","APR"]),
+      N("Edit User Menu",[
+        S("Add Item","Ajoute un élément au menu User."),
+        S("Customize Reset","Restaure les éléments du menu User aux réglages d’usine."),
+        S("Delete","Supprime l’élément User sélectionné."),
+        S("Move","Déplace l’élément User sélectionné."),
+        S("Edit Sub Item","Modifie les sous-éléments enregistrés pour l’élément User sélectionné.")
+      ],"Ouvre l’écran Edit User au niveau supérieur, comme sur la BURANO.")
+    ],"Menu User configuré d’usine ; jusqu’à 20 éléments peuvent être enregistrés.")
+  ],"Menu utilisateur."),
   T("Shooting","camera",[
     cineGroup("ISO/Gain/EI",["Mode","ISO/Gain","Exposure Index","Shockless Gain","Base Sensitivity","Base ISO"],"Réglages de gain, sensibilité et EI."),
     cineGroup("ND Filter",["Display Mode"],"Réglages du filtre ND."),
@@ -800,7 +832,7 @@ setTheme(localStorage.getItem('bos-fx3-theme')||'light');
 
 document.querySelector('[data-action="home"]').addEventListener('click',()=>switchTab(shootingIndex));
 render();
-if('serviceWorker'in navigator)navigator.serviceWorker.register('./sw.js?v=5.0').catch(()=>{});
+if('serviceWorker'in navigator)navigator.serviceWorker.register('./sw.js?v=5.1').catch(()=>{});
 
 const projectContactBtn=document.getElementById('projectContactBtn');
 const projectDialog=document.getElementById('projectDialog');
