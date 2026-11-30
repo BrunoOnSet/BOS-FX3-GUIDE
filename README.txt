@@ -1,4 +1,4 @@
-BOS — SIMULATEUR DE MENU V5.0
+BOS — SIMULATEUR DE MENU V5.1
 
 Application pédagogique Bruno OnSet pour l’entraînement aux menus Sony.
 
@@ -30,3 +30,5 @@ La structure BURANO et VENICE 2 reprend les rubriques et paramètres du Full Men
 Toutes les valeurs sélectionnables possibles ne sont pas encore simulées pour chaque paramètre ; elles pourront être enrichies progressivement.
 
 Projet indépendant, non affilié à Sony.
+
+- Correction FX6/BURANO : Edit User n’est plus affiché comme catégorie principale permanente ; l’accès se fait depuis User > Edit User Menu, puis l’écran Edit User s’ouvre au niveau supérieur.
