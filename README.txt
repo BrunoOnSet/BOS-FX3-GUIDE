@@ -1,4 +1,4 @@
-BOS — SIMULATEUR DE MENU V5.5
+BOS — SIMULATEUR DE MENU V5.6
 
 Application pédagogique Bruno OnSet pour l’entraînement aux menus Sony.
 
@@ -43,3 +43,7 @@ Projet indépendant, non affilié à Sony.
 - BURANO V5.5 : reconstruction visuelle du Full Menu d’après le simulateur Sony officiel et le manuel MPC-2610 Firmware 3.0.
 - Interface beaucoup plus compacte : bandeau gris, lignes de 27–28 px, fond noir/gris, sélection jaune/orange Sony et densité proche de l’écran caméra.
 - Le footer générique BOS est masqué à l’intérieur de l’écran BURANO afin de mieux reproduire le Full Menu réel.
+
+- VENICE 2 V5.6 : reconstruction visuelle du Full Menu d’après les simulateurs Sony officiels VENICE 2 8K et 6K.
+- Le Full Menu VENICE 2 conserve les catégories texte de l’écran assistant ; aucun pictogramme BURANO/FX6 n’est ajouté artificiellement.
+- Interface resserrée : bandeau gris, fond noir/gris, lignes fines, sélection ambre Sony, menu + sous-menu dans le bandeau, valeurs et sous-écrans compacts.
