@@ -934,6 +934,22 @@ const FX6_MENU_ICONS={
 };
 function fx6MenuIcon(title){return FX6_MENU_ICONS[title]||''}
 
+const BURANO_MENU_ICONS={
+  "User":FX6_MENU_ICONS["User"],
+  "Shooting":FX6_MENU_ICONS["Shooting"],
+  "Project":FX6_MENU_ICONS["Project"],
+  "Paint/Look":FX6_MENU_ICONS["Paint/Look"],
+  "TC/Media":FX6_MENU_ICONS["TC/Media"],
+  "Monitoring":FX6_MENU_ICONS["Monitoring"],
+  "Audio":FX6_MENU_ICONS["Audio"],
+  "Clip Operations":'<svg viewBox="0 0 28 28" aria-hidden="true"><rect x="3.7" y="4.3" width="20.6" height="19.4" rx=".8" fill="none" stroke="currentColor" stroke-width="2"/><rect x="6.1" y="6.7" width="6.1" height="5.1" fill="currentColor"/><rect x="15.8" y="6.7" width="6.1" height="5.1" fill="currentColor"/><rect x="6.1" y="15.4" width="6.1" height="5.1" fill="currentColor"/><rect x="15.8" y="15.4" width="6.1" height="5.1" fill="currentColor"/></svg>',
+  "Technical":FX6_MENU_ICONS["Technical"],
+  "Network":FX6_MENU_ICONS["Network"],
+  "Maintenance":FX6_MENU_ICONS["Maintenance"]
+};
+function buranoMenuIcon(title){return BURANO_MENU_ICONS[title]||''}
+
+
 const CAMERA_META={
   FX3:{label:"FX3",firmware:"7.02",menu:FX3_MENU,visual:"alpha"},
   FX30:{label:"FX30",firmware:"6.01",menu:FX30_MENU,visual:"alpha"},
@@ -1001,6 +1017,9 @@ function renderTabs(){
   tabRail.innerHTML=MENU.map((tab,i)=>{
     if(currentCamera==='FX6'){
       return `<button class="sony-tab fx6-tab ${i===state.tab?'active':''}" data-tab="${i}" data-tab-title="${tab.title}" title="${tab.title}"><span class="fx6-menu-icon">${fx6MenuIcon(tab.title)}</span><span class="fx6-tab-label">${tab.title}</span></button>`;
+    }
+    if(currentCamera==='BURANO'){
+      return `<button class="sony-tab burano-tab ${i===state.tab?'active':''}" data-tab="${i}" data-tab-title="${tab.title}" title="${tab.title}"><span class="burano-menu-icon">${buranoMenuIcon(tab.title)}</span><span class="burano-tab-label">${tab.title}</span></button>`;
     }
     if(CAMERA_META[currentCamera].visual==='cinealta'){
       return `<button class="sony-tab cinealta-tab ${i===state.tab?'active':''}" data-tab="${i}" data-tab-title="${tab.title}" title="${tab.title}"><span class="fx6-tab-label">${tab.title}</span></button>`;
@@ -1180,7 +1199,7 @@ setTheme(localStorage.getItem('bos-fx3-theme')||'light');
 
 document.querySelector('[data-action="home"]').addEventListener('click',()=>switchTab(shootingIndex));
 render();
-if('serviceWorker'in navigator)navigator.serviceWorker.register('./sw.js?v=5.3').catch(()=>{});
+if('serviceWorker'in navigator)navigator.serviceWorker.register('./sw.js?v=5.4').catch(()=>{});
 
 const projectContactBtn=document.getElementById('projectContactBtn');
 const projectDialog=document.getElementById('projectDialog');
