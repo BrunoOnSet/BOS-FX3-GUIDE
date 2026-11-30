@@ -1,4 +1,4 @@
-BOS — SIMULATEUR DE MENU V5.9
+BOS — SIMULATEUR DE MENU V5.10
 
 Application pédagogique Bruno OnSet pour l’entraînement aux menus Sony.
 
@@ -63,3 +63,6 @@ Projet indépendant, non affilié à Sony.
 - Structure réelle à deux colonnes : icône + rubrique à gauche, sous-menus directs à droite.
 - User affiche directement Focus, Auto Exposure, Noise Suppression, Image Stabilization, Rec Format, Assignable Button, Multi Function Dial, All File, etc., sans niveau User Menu visible.
 - Ajout du bandeau noir supérieur Stby vert, du bandeau gris de rubrique avec numéro de page, et densité/typographie rapprochées du vrai LCD.
+
+- V5.10 : ajout d’un bouton BACK physique visible sous le simulateur BURANO et VENICE 2.
+- BACK revient d’un niveau : options → sous-menu → Full Menu. Il est automatiquement désactivé au niveau racine.
