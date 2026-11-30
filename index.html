@@ -9,13 +9,13 @@
   <meta name="apple-mobile-web-app-title" content="BOS FX3 SIM">
   <title>BOS — Simulateur de menu</title>
 
-  <link rel="manifest" href="manifest.webmanifest?v=4.0">
-  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=4.0">
-  <link rel="apple-touch-icon" href="apple-touch-icon.png?v=4.0">
+  <link rel="manifest" href="manifest.webmanifest?v=5.0">
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=5.0">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png?v=5.0">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=4.0">
+  <link rel="stylesheet" href="styles.css?v=5.0">
 </head>
 <body>
   <main class="app-shell shell">
@@ -43,10 +43,12 @@
         </div>
         <div class="camera-current">Actuel : <strong id="cameraName">FX3</strong></div>
       </div>
-      <div class="camera-buttons">
+      <div class="camera-buttons camera-buttons-five">
         <button class="camera-btn active" type="button" data-camera="FX3"><span>FX3</span><small>Full Frame</small></button>
         <button class="camera-btn" type="button" data-camera="FX30"><span>FX30</span><small>Super 35</small></button>
         <button class="camera-btn" type="button" data-camera="FX6"><span>FX6</span><small>Cinema Line Pro</small></button>
+        <button class="camera-btn" type="button" data-camera="BURANO"><span>BURANO</span><small>CineAlta · FF</small></button>
+        <button class="camera-btn" type="button" data-camera="VENICE2"><span>VENICE 2</span><small>CineAlta · 8K/6K</small></button>
       </div>
     </section>
 
@@ -104,7 +106,7 @@
       <a class="feedback-contact-link" href="mailto:brunoguillardcontact@gmail.com?subject=Suggestion%20%E2%80%94%20BOS%20FX3%20SIM">Une idée pour améliorer l’application ? <span aria-hidden="true">→</span></a>
     </div>
 
-    <footer class="footer">BOS — Bruno OnSet · FX3 SIM · V4.0</footer>
+    <footer class="footer">BOS — Bruno OnSet · Simulateur de menu · V5.0</footer>
   </main>
 
   <dialog id="projectDialog" class="sheet project-sheet">
@@ -124,6 +126,6 @@
     </form>
   </dialog>
 
-  <script src="app.js?v=4.0"></script>
+  <script src="app.js?v=5.0"></script>
 </body>
 </html>
