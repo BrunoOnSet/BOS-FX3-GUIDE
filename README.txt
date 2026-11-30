@@ -1,4 +1,4 @@
-BOS — SIMULATEUR DE MENU V5.1
+BOS — SIMULATEUR DE MENU V5.2
 
 Application pédagogique Bruno OnSet pour l’entraînement aux menus Sony.
 
