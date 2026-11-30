@@ -1021,6 +1021,9 @@ function renderTabs(){
     if(currentCamera==='BURANO'){
       return `<button class="sony-tab burano-tab ${i===state.tab?'active':''}" data-tab="${i}" data-tab-title="${tab.title}" title="${tab.title}"><span class="burano-menu-icon">${buranoMenuIcon(tab.title)}</span><span class="burano-tab-label">${tab.title}</span></button>`;
     }
+    if(currentCamera==='VENICE2'){
+      return `<button class="sony-tab venice2-tab ${i===state.tab?'active':''}" data-tab="${i}" data-tab-title="${tab.title}" title="${tab.title}"><span class="venice2-tab-label">${tab.title}</span></button>`;
+    }
     if(CAMERA_META[currentCamera].visual==='cinealta'){
       return `<button class="sony-tab cinealta-tab ${i===state.tab?'active':''}" data-tab="${i}" data-tab-title="${tab.title}" title="${tab.title}"><span class="fx6-tab-label">${tab.title}</span></button>`;
     }
@@ -1047,7 +1050,9 @@ function renderItems(){
   const groups=topGroups();
   const counterTotal=Math.max(1,groups.length);
   simCounter.textContent=`${Math.min(state.group+1,counterTotal)}/${counterTotal}`;
-  simTitle.textContent=state.nodePath.length?currentNode().title:currentTab().title;
+  simTitle.textContent=currentCamera==='VENICE2'
+    ? [currentTab()?.title,state.nodePath.length?currentNode()?.title:currentGroup()?.title].filter(Boolean).join(' / ')
+    : (state.nodePath.length?currentNode().title:currentTab().title);
 
   if(state.settingScreen&&state.selected){
     const x=state.selected;
@@ -1199,7 +1204,7 @@ setTheme(localStorage.getItem('bos-fx3-theme')||'light');
 
 document.querySelector('[data-action="home"]').addEventListener('click',()=>switchTab(shootingIndex));
 render();
-if('serviceWorker'in navigator)navigator.serviceWorker.register('./sw.js?v=5.5').catch(()=>{});
+if('serviceWorker'in navigator)navigator.serviceWorker.register('./sw.js?v=5.6').catch(()=>{});
 
 const projectContactBtn=document.getElementById('projectContactBtn');
 const projectDialog=document.getElementById('projectDialog');
