@@ -1199,7 +1199,7 @@ setTheme(localStorage.getItem('bos-fx3-theme')||'light');
 
 document.querySelector('[data-action="home"]').addEventListener('click',()=>switchTab(shootingIndex));
 render();
-if('serviceWorker'in navigator)navigator.serviceWorker.register('./sw.js?v=5.4').catch(()=>{});
+if('serviceWorker'in navigator)navigator.serviceWorker.register('./sw.js?v=5.5').catch(()=>{});
 
 const projectContactBtn=document.getElementById('projectContactBtn');
 const projectDialog=document.getElementById('projectDialog');
