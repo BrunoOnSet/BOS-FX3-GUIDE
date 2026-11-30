@@ -69,6 +69,7 @@ function selectItem(x){
   state.selected=x;state.infoOpen=false;hideGuide();
   state.settingScreen=!!(x.options&&x.options.length);
   render();
+  showGuide(x);
 }
 function goBack(){
   if(state.settingScreen){state.settingScreen=false;render();return}
@@ -88,7 +89,7 @@ function showGuide(x){
   infoPanel.innerHTML=`<button class="guide-close" id="guideClose">FERMER</button><div class="guide-kicker">BOS GUIDE</div><h2>${x.title}</h2><div class="guide-description">${x.description||''}</div><div class="guide-path"><strong>MENU PATH</strong><br>${real}</div>${opts}${note}<a class="sony-source" href="${x.source||'https://helpguide.sony.net/ilc/2210/v1/en/contents/TP1000888827.html'}" target="_blank" rel="noopener">SOURCE SONY ↗</a>`;
   infoPanel.classList.remove('hidden');state.infoOpen=true;
   $('#guideClose').addEventListener('click',hideGuide);
-  if(innerWidth<760)setTimeout(()=>infoPanel.scrollIntoView({behavior:'smooth',block:'start'}),40);
+
 }
 function hideGuide(){infoPanel.classList.add('hidden');state.infoOpen=false}
 simInfo.addEventListener('click',()=>showGuide(state.selected));
@@ -138,4 +139,4 @@ setTheme(localStorage.getItem('bos-fx3-theme')||'light');
 
 document.querySelector('[data-action="home"]').addEventListener('click',()=>switchTab(shootingIndex));
 render();
-if('serviceWorker'in navigator)navigator.serviceWorker.register('./sw.js?v=3.0').catch(()=>{});
+if('serviceWorker'in navigator)navigator.serviceWorker.register('./sw.js?v=3.1').catch(()=>{});
