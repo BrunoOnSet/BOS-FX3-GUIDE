@@ -17,7 +17,8 @@ body{min-height:100vh;overflow-x:hidden}button,input{font:inherit}.hidden{displa
 @media(max-width:390px){.sony-body{grid-template-columns:36px 104px minmax(0,1fr)}.sony-item-title{font-size:13px}.group-name{font-size:12px}.sony-tab{height:41px}}
 
 /* ===== BOS LIGHT OUTER UI — exact reference layer (V3.2) ===== */
-:root{
+:root,
+:root[data-theme="light"]{
   --bos-bg:#F4F5F5;
   --bos-panel:#FFFFFF;
   --bos-panel-soft:#F8F9F9;
