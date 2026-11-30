@@ -903,3 +903,34 @@ html[data-theme="dark"] .project-email-btn{background:#7FA7B0;border-color:#7FA7
   .sony-screen.cinealta-mode .group-name{font-size:8.5px}
   .sony-screen.cinealta-mode .sony-item-title{font-size:9px}
 }
+
+
+/* ===== CLICKABLE CAMERA VALUES — V5.2 ===== */
+.sony-option-btn{
+  width:100%;
+  border-left:0;
+  border-right:0;
+  border-top:0;
+  cursor:pointer;
+  text-align:left;
+  font-family:inherit;
+}
+.sony-option-btn:hover,
+.sony-option-btn.selected-option{
+  background:#d94300;
+  color:#fff;
+}
+.sony-screen.fx6-mode .sony-option-btn:hover,
+.sony-screen.fx6-mode .sony-option-btn.selected-option{
+  background:var(--fx6-orange);
+  color:#fff;
+}
+.sony-screen.cinealta-mode .sony-option-btn:hover,
+.sony-screen.cinealta-mode .sony-option-btn.selected-option{
+  background:var(--cine-accent);
+  color:#050606;
+}
+.sony-option-btn.selected-option .radio{
+  background:currentColor;
+  box-shadow:inset 0 0 0 3px rgba(0,0,0,.25);
+}
