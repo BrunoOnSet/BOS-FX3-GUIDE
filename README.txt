@@ -1,4 +1,4 @@
-BOS — SIMULATEUR DE MENU V5.6
+BOS — SIMULATEUR DE MENU V5.7
 
 Application pédagogique Bruno OnSet pour l’entraînement aux menus Sony.
 
@@ -47,3 +47,8 @@ Projet indépendant, non affilié à Sony.
 - VENICE 2 V5.6 : reconstruction visuelle du Full Menu d’après les simulateurs Sony officiels VENICE 2 8K et 6K.
 - Le Full Menu VENICE 2 conserve les catégories texte de l’écran assistant ; aucun pictogramme BURANO/FX6 n’est ajouté artificiellement.
 - Interface resserrée : bandeau gris, fond noir/gris, lignes fines, sélection ambre Sony, menu + sous-menu dans le bandeau, valeurs et sous-écrans compacts.
+
+- VENICE 2 V5.7 : correction du Full Menu après comparaison avec une vraie VENICE 2 et le simulateur Sony.
+- La navigation principale passe désormais sur une barre verticale de pictogrammes uniquement, comme sur l’écran assistant réel.
+- 8 catégories : Shooting, Project, TC/Media, Monitoring, Audio, Paint, Technical, Maintenance.
+- Le nom de la catégorie reste affiché dans le bandeau ; les pictogrammes ne sont plus remplacés par des libellés texte dans la barre gauche.
