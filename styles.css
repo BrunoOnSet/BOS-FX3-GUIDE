@@ -282,3 +282,54 @@ button,input,select,textarea{font-family:inherit!important}
   .bos-header-app{font-size:23px}
   .search-card.light-card{padding:12px!important}
 }
+
+
+/* ===== PERSONAL NOTES — V3.3 ===== */
+.personal-note{
+  margin-top:12px;
+  padding:12px;
+  border:1px solid var(--bos-line);
+  border-radius:13px;
+  background:var(--bos-panel-soft);
+}
+.personal-note-head{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  margin-bottom:8px;
+}
+.personal-note-title{
+  color:var(--bos-accent);
+  font-size:9px;
+  line-height:1;
+  font-weight:600;
+  letter-spacing:.07em;
+}
+.personal-note-status{
+  color:var(--bos-faint);
+  font-size:8.5px;
+  line-height:1;
+  font-weight:400;
+}
+.personal-note-input{
+  display:block;
+  width:100%;
+  min-height:84px;
+  resize:vertical;
+  border:1px solid var(--bos-line);
+  border-radius:11px;
+  background:var(--bos-panel);
+  color:var(--bos-ink);
+  padding:10px 11px;
+  outline:none;
+  font-size:11px;
+  line-height:1.5;
+  font-weight:400;
+  box-shadow:none;
+}
+.personal-note-input::placeholder{color:var(--bos-faint)}
+.personal-note-input:focus{
+  border-color:var(--bos-accent);
+  box-shadow:0 0 0 3px var(--bos-accent-soft);
+}
