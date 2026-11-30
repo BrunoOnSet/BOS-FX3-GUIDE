@@ -1022,3 +1022,110 @@ html[data-theme="dark"] .project-email-btn{background:#7FA7B0;border-color:#7FA7
     font-size:8.6px;
   }
 }
+
+
+/* ===== BURANO ORIGINAL FULL MENU ICON COLUMN — V5.4 ===== */
+.sony-screen.burano-mode{
+  --burano-icon-cut:#090a0a;
+}
+.sony-screen.burano-mode .sony-body{
+  grid-template-columns:184px minmax(190px,32%) minmax(0,1fr);
+}
+.sony-screen.burano-mode .sony-tabs{
+  background:#090a0a;
+  border-right:1px solid #3a3d3e;
+}
+.sony-screen.burano-mode .sony-tab.burano-tab{
+  width:100%;
+  min-height:42px;
+  height:auto;
+  display:flex;
+  align-items:center;
+  justify-content:flex-start;
+  gap:9px;
+  padding:5px 9px 5px 8px;
+  border:0;
+  border-bottom:1px solid #252728;
+  background:#090a0a!important;
+  color:#f0f0f0;
+  opacity:1;
+  text-align:left;
+}
+.sony-screen.burano-mode .sony-tab.burano-tab.active{
+  --burano-icon-cut:var(--cine-accent);
+  background:var(--cine-accent)!important;
+  color:#070808;
+}
+.sony-screen.burano-mode .sony-tab.burano-tab:hover:not(.active){
+  background:#1d1f20!important;
+}
+.sony-screen.burano-mode .sony-tab.burano-tab.active:after{
+  display:none;
+}
+.burano-menu-icon{
+  display:grid;
+  place-items:center;
+  width:27px;
+  height:27px;
+  flex:0 0 27px;
+  color:currentColor;
+}
+.burano-menu-icon svg{
+  display:block;
+  width:27px;
+  height:27px;
+}
+.burano-tab-label{
+  display:block;
+  min-width:0;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+  font-size:14px;
+  line-height:1;
+  font-weight:400;
+  color:currentColor;
+}
+@media(max-width:700px){
+  .sony-screen.burano-mode .sony-body{
+    grid-template-columns:112px 128px minmax(0,1fr);
+  }
+  .sony-screen.burano-mode .sony-tab.burano-tab{
+    min-height:36px;
+    padding:4px 5px;
+    gap:5px;
+  }
+  .burano-menu-icon{
+    width:21px;
+    height:21px;
+    flex-basis:21px;
+  }
+  .burano-menu-icon svg{
+    width:21px;
+    height:21px;
+  }
+  .burano-tab-label{
+    font-size:9.6px;
+  }
+}
+@media(max-width:440px){
+  .sony-screen.burano-mode .sony-body{
+    grid-template-columns:92px 106px minmax(0,1fr);
+  }
+  .sony-screen.burano-mode .sony-tab.burano-tab{
+    gap:4px;
+    padding-left:4px;
+  }
+  .burano-menu-icon{
+    width:18px;
+    height:18px;
+    flex-basis:18px;
+  }
+  .burano-menu-icon svg{
+    width:18px;
+    height:18px;
+  }
+  .burano-tab-label{
+    font-size:8.2px;
+  }
+}
