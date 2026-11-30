@@ -950,6 +950,20 @@ const BURANO_MENU_ICONS={
 function buranoMenuIcon(title){return BURANO_MENU_ICONS[title]||''}
 
 
+const VENICE2_MENU_ICONS={
+  "Shooting":FX6_MENU_ICONS["Shooting"],
+  "Project":FX6_MENU_ICONS["Project"],
+  "TC/Media":FX6_MENU_ICONS["TC/Media"],
+  "Monitoring":FX6_MENU_ICONS["Monitoring"],
+  "Audio":FX6_MENU_ICONS["Audio"],
+  "Paint":'<svg viewBox="0 0 28 28" aria-hidden="true"><path d="M14 3.2c-6 0-10.8 4.3-10.8 9.7 0 5 4.1 8.9 9.3 8.9h2.1c1.4 0 2.2-.8 2.2-1.8 0-.8-.4-1.3-.9-1.9-.5-.5-.8-1-.8-1.6 0-1.3 1-2.2 2.5-2.2h2.1c3 0 5.1-2.2 5.1-5.1 0-3.5-4.8-6-10.8-6z" fill="currentColor"/><circle cx="8.6" cy="10" r="1.45" fill="var(--venice2-icon-cut,#0b0b0b)"/><circle cx="12.2" cy="7.4" r="1.45" fill="var(--venice2-icon-cut,#0b0b0b)"/><circle cx="16.5" cy="7.5" r="1.45" fill="var(--venice2-icon-cut,#0b0b0b)"/><circle cx="20" cy="10.1" r="1.45" fill="var(--venice2-icon-cut,#0b0b0b)"/></svg>',
+  "Technical":FX6_MENU_ICONS["Technical"],
+  "Maintenance":FX6_MENU_ICONS["Maintenance"]
+};
+function venice2MenuIcon(title){return VENICE2_MENU_ICONS[title]||''}
+
+
+
 const CAMERA_META={
   FX3:{label:"FX3",firmware:"7.02",menu:FX3_MENU,visual:"alpha"},
   FX30:{label:"FX30",firmware:"6.01",menu:FX30_MENU,visual:"alpha"},
@@ -1022,7 +1036,7 @@ function renderTabs(){
       return `<button class="sony-tab burano-tab ${i===state.tab?'active':''}" data-tab="${i}" data-tab-title="${tab.title}" title="${tab.title}"><span class="burano-menu-icon">${buranoMenuIcon(tab.title)}</span><span class="burano-tab-label">${tab.title}</span></button>`;
     }
     if(currentCamera==='VENICE2'){
-      return `<button class="sony-tab venice2-tab ${i===state.tab?'active':''}" data-tab="${i}" data-tab-title="${tab.title}" title="${tab.title}"><span class="venice2-tab-label">${tab.title}</span></button>`;
+      return `<button class="sony-tab venice2-tab ${i===state.tab?'active':''}" data-tab="${i}" data-tab-title="${tab.title}" title="${tab.title}" aria-label="${tab.title}"><span class="venice2-menu-icon">${venice2MenuIcon(tab.title)}</span></button>`;
     }
     if(CAMERA_META[currentCamera].visual==='cinealta'){
       return `<button class="sony-tab cinealta-tab ${i===state.tab?'active':''}" data-tab="${i}" data-tab-title="${tab.title}" title="${tab.title}"><span class="fx6-tab-label">${tab.title}</span></button>`;
@@ -1204,7 +1218,7 @@ setTheme(localStorage.getItem('bos-fx3-theme')||'light');
 
 document.querySelector('[data-action="home"]').addEventListener('click',()=>switchTab(shootingIndex));
 render();
-if('serviceWorker'in navigator)navigator.serviceWorker.register('./sw.js?v=5.6').catch(()=>{});
+if('serviceWorker'in navigator)navigator.serviceWorker.register('./sw.js?v=5.7').catch(()=>{});
 
 const projectContactBtn=document.getElementById('projectContactBtn');
 const projectDialog=document.getElementById('projectDialog');
