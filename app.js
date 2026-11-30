@@ -159,4 +159,8 @@ setTheme(localStorage.getItem('bos-fx3-theme')||'light');
 
 document.querySelector('[data-action="home"]').addEventListener('click',()=>switchTab(shootingIndex));
 render();
-if('serviceWorker'in navigator)navigator.serviceWorker.register('./sw.js?v=3.3').catch(()=>{});
+if('serviceWorker'in navigator)navigator.serviceWorker.register('./sw.js?v=3.4').catch(()=>{});
+
+const projectContactBtn=document.getElementById('projectContactBtn');
+const projectDialog=document.getElementById('projectDialog');
+projectContactBtn?.addEventListener('click',()=>projectDialog?.showModal());
