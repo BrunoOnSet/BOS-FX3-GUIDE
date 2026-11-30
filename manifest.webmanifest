@@ -1,11 +1,11 @@
 {
   "name": "Bruno OnSet — FX3 Guide",
   "short_name": "BOS FX3",
-  "start_url": "./index.html?v=1.15",
+  "start_url": "./",
   "display": "standalone",
   "background_color": "#F3F1EC",
   "theme_color": "#F3F1EC",
-  "description": "Guide de menu Sony FX3 en anglais avec explications en français.",
+  "description": "Guide interactif du menu Sony FX3 en anglais avec explications françaises.",
   "icons": [
     {
       "src": "icon-192.png",
