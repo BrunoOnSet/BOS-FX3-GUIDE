@@ -592,19 +592,6 @@ const VENICE2_MENU=stampPaths([
     cineGroup("Audio Monitor",["Monitor CH","Monitor Level"],"Monitoring audio."),
     cineGroup("Audio Configuration",["Alarm Level","Input Limiter Mode","AGC Level","AGC Mono/Stereo","MIC Input Mono/Stereo","Phantom Power +48V","Monitor Output CH Pair","Headphone Mono/ST"],"Configuration audio.")
   ],"Audio."),
-  T("Paint","sun",[
-    cineGroup("Black",["Master Black","R Black","B Black"],"Black."),
-    cineGroup("Flare",["Setting","Master Flare","R Flare","G Flare","B Flare"],"Flare."),
-    cineGroup("Gamma",["Setting","Gamma Category","Gamma Select"],"Gamma."),
-    cineGroup("Black Gamma",["Setting","Range","Master Black Gamma"],"Black gamma."),
-    cineGroup("Saturation",["Setting","Level"],"Saturation."),
-    cineGroup("Knee",["Setting","Point","Slope"],"Knee."),
-    cineGroup("White Clip",["Setting","Level"],"White clip."),
-    cineGroup("Detail",["Setting","Level","H/V Ratio","Crispening","Level Depend","Level Depend Level","Frequency","Knee Aperture","Knee Aperture Level","Limit","White Limit","Black Limit"],"Detail."),
-    cineGroup("Skin Detail",["Setting","Skin Gate","Natural Skin Detail","Zoom Link","Channel Switch","CH1 Detail Settings","CH2 Detail Settings","CH3 Detail Settings"],"Skin detail."),
-    cineGroup("Matrix",["Setting","User Matrix","User Matrix R-G","User Matrix R-B","User Matrix G-R","User Matrix G-B","User Matrix B-R","User Matrix B-G"],"Matrix."),
-    cineGroup("Multi Matrix",["Setting","Area Indication","Reset","Axis","Hue","Saturation"],"Multi Matrix.")
-  ],"Paint."),
   T("Technical","gear",[
     cineGroup("System Configuration",["Fan Control","Shutter Mode","SDI Rec Remote Trigger","Level Gauge Select","Level Gauge Adjust","Level Gauge Reset","3620XS Lev. Gauge Adj.","3620XS Lev. Gauge Rst.","3621XS Lev. Gauge Adj.","3621XS Lev. Gauge Rst."],"Configuration système."),
     cineGroup("Lens Configuration",["PL Lens Data Input","PL-Mt Interface Position","PL-Mt Voltage","Focus Distance Format","Lens 12pin","E-Mount Shading Comp.","E-Mt Chro. Aber. Comp."],"Configuration objectif."),
@@ -951,14 +938,13 @@ function buranoMenuIcon(title){return BURANO_MENU_ICONS[title]||''}
 
 
 const VENICE2_MENU_ICONS={
-  "Shooting":FX6_MENU_ICONS["Shooting"],
-  "Project":FX6_MENU_ICONS["Project"],
-  "TC/Media":FX6_MENU_ICONS["TC/Media"],
-  "Monitoring":FX6_MENU_ICONS["Monitoring"],
-  "Audio":FX6_MENU_ICONS["Audio"],
-  "Paint":'<svg viewBox="0 0 28 28" aria-hidden="true"><path d="M14 3.2c-6 0-10.8 4.3-10.8 9.7 0 5 4.1 8.9 9.3 8.9h2.1c1.4 0 2.2-.8 2.2-1.8 0-.8-.4-1.3-.9-1.9-.5-.5-.8-1-.8-1.6 0-1.3 1-2.2 2.5-2.2h2.1c3 0 5.1-2.2 5.1-5.1 0-3.5-4.8-6-10.8-6z" fill="currentColor"/><circle cx="8.6" cy="10" r="1.45" fill="var(--venice2-icon-cut,#0b0b0b)"/><circle cx="12.2" cy="7.4" r="1.45" fill="var(--venice2-icon-cut,#0b0b0b)"/><circle cx="16.5" cy="7.5" r="1.45" fill="var(--venice2-icon-cut,#0b0b0b)"/><circle cx="20" cy="10.1" r="1.45" fill="var(--venice2-icon-cut,#0b0b0b)"/></svg>',
-  "Technical":FX6_MENU_ICONS["Technical"],
-  "Maintenance":FX6_MENU_ICONS["Maintenance"]
+  "Shooting":'<svg viewBox="0 0 32 28" aria-hidden="true"><rect x="7" y="7" width="18" height="14" rx="1" fill="currentColor"/><path d="M2 10h6v8H2zM25 10l5-3v14l-5-3z" fill="currentColor"/><rect x="10" y="4" width="8" height="3" rx=".7" fill="currentColor"/><rect x="11" y="11" width="8" height="6" fill="var(--venice2-icon-cut,#222)"/></svg>',
+  "Project":'<svg viewBox="0 0 32 28" aria-hidden="true"><path d="M5 6 25 1l2.2 4.7L7 11z" fill="currentColor"/><rect x="5" y="11" width="22" height="15" rx=".8" fill="currentColor"/><path d="M8 15h16M8 18.5h16M8 22h12" stroke="var(--venice2-icon-cut,#222)" stroke-width="1.5"/></svg>',
+  "TC/Media":'<svg viewBox="0 0 32 28" aria-hidden="true"><rect x="3" y="4" width="26" height="20" rx=".8" fill="currentColor"/><text x="16" y="14.7" text-anchor="middle" font-size="7.5" font-family="Arial,Helvetica,sans-serif" font-weight="700" fill="var(--venice2-icon-cut,#222)">30:30</text><rect x="7" y="18" width="18" height="2.2" fill="var(--venice2-icon-cut,#222)"/></svg>',
+  "Monitoring":'<svg viewBox="0 0 32 28" aria-hidden="true"><rect x="3" y="5" width="20" height="17" rx=".8" fill="none" stroke="currentColor" stroke-width="3"/><path d="M22 13h8M27 9l4 4-4 4" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="square" stroke-linejoin="miter"/></svg>',
+  "Audio":'<svg viewBox="0 0 32 28" aria-hidden="true"><path d="M19 3v15.3a5 5 0 1 1-3-4.6V7l10-2.7v12.4a5 5 0 1 1-3-4.6V3.9z" fill="currentColor"/></svg>',
+  "Technical":'<svg viewBox="0 0 32 28" aria-hidden="true"><circle cx="16" cy="14" r="11.5" fill="currentColor"/><path d="m9.7 20.2 5.2-5.2a5.2 5.2 0 0 1 6.7-6.5l-3.1 3.1 1.1 2.2 2.3 1.1 3.1-3.1a5.2 5.2 0 0 1-6.5 6.7l-5.2 5.2z" fill="var(--venice2-icon-cut,#222)"/></svg>',
+  "Maintenance":'<svg viewBox="0 0 32 28" aria-hidden="true"><path d="m16 2.2 2.5 2.4 3.4-.7 1.3 3.1 3.4.6.4 3.4 2.8 1.9-1.6 3.1 1.6 3.1-2.8 1.9-.4 3.4-3.4.6-1.3 3.1-3.4-.7L16 25.8l-2.5 2.4-3.4-.7-1.3-3.1-3.4-.6-.4-3.4L2.2 18.5 3.8 15 2.2 11.9 5 10l.4-3.4L8.8 6l1.3-3.1 3.4.7z" fill="currentColor" transform="scale(.88) translate(2.2 1.7)"/><circle cx="16" cy="14" r="4.3" fill="var(--venice2-icon-cut,#222)"/></svg>'
 };
 function venice2MenuIcon(title){return VENICE2_MENU_ICONS[title]||''}
 
@@ -980,7 +966,7 @@ const tabRail=$('#tabRail'),groupRail=$('#groupRail'),itemPane=$('#itemPane'),si
 
 const TAB_COLORS={"My Menu":"#343434","Main":"#474747","Shooting":"#df1748","Exposure/Color":"#e1178c","Focus":"#67408e","Playback":"#126c9f","Network":"#287438","Setup":"#79591d"};
 let shootingIndex=Math.max(0,MENU.findIndex(t=>t.title==="Shooting"));
-let state={tab:shootingIndex,group:0,nodePath:[],selected:null,optionSelected:null,settingScreen:false,infoOpen:false};
+let state={tab:shootingIndex,group:0,nodePath:[],selected:null,optionSelected:null,settingScreen:false,infoOpen:false,veniceGroupOpen:false};
 
 function currentTab(){return MENU[state.tab]}
 function topGroups(){return currentTab().children||[]}
@@ -1010,6 +996,7 @@ function updateCameraChrome(){
   screen?.classList.toggle('cinealta-mode',CAMERA_META[currentCamera].visual==='cinealta');
   screen?.classList.toggle('burano-mode',currentCamera==='BURANO');
   screen?.classList.toggle('venice2-mode',currentCamera==='VENICE2');
+  screen?.classList.toggle('venice2-detail-open',currentCamera==='VENICE2'&&!!state.veniceGroupOpen);
 }
 function switchCamera(name){
   if(!CAMERA_META[name])return;
@@ -1018,7 +1005,7 @@ function switchCamera(name){
   MENU=CAMERA_META[name].menu;
   FLAT=flatten(MENU);
   shootingIndex=Math.max(0,MENU.findIndex(t=>t.title==="Shooting"));
-  state={tab:shootingIndex,group:0,nodePath:[],selected:null,optionSelected:null,settingScreen:false,infoOpen:false};
+  state={tab:shootingIndex,group:0,nodePath:[],selected:null,optionSelected:null,settingScreen:false,infoOpen:false,veniceGroupOpen:false};
   hideGuide();
   searchInput.value='';
   searchResults.classList.add('hidden');
@@ -1036,7 +1023,7 @@ function renderTabs(){
       return `<button class="sony-tab burano-tab ${i===state.tab?'active':''}" data-tab="${i}" data-tab-title="${tab.title}" title="${tab.title}"><span class="burano-menu-icon">${buranoMenuIcon(tab.title)}</span><span class="burano-tab-label">${tab.title}</span></button>`;
     }
     if(currentCamera==='VENICE2'){
-      return `<button class="sony-tab venice2-tab ${i===state.tab?'active':''}" data-tab="${i}" data-tab-title="${tab.title}" title="${tab.title}" aria-label="${tab.title}"><span class="venice2-menu-icon">${venice2MenuIcon(tab.title)}</span></button>`;
+      return `<button class="sony-tab venice2-tab ${i===state.tab?'active':''}" data-tab="${i}" data-tab-title="${tab.title}" title="${tab.title}"><span class="venice2-menu-icon">${venice2MenuIcon(tab.title)}</span><span class="venice2-tab-label">${tab.title}</span></button>`;
     }
     if(CAMERA_META[currentCamera].visual==='cinealta'){
       return `<button class="sony-tab cinealta-tab ${i===state.tab?'active':''}" data-tab="${i}" data-tab-title="${tab.title}" title="${tab.title}"><span class="fx6-tab-label">${tab.title}</span></button>`;
@@ -1049,7 +1036,12 @@ function renderGroups(){
   const groups=topGroups();
   if(!groups.length){groupRail.innerHTML='';return}
   if(state.group>=groups.length)state.group=0;
-  groupRail.innerHTML=groups.map((g,i)=>`<button class="sony-group ${i===state.group?'active':''}" data-group="${i}"><span class="group-num">${i+1}</span><span class="group-name">${g.title}</span></button>`).join('');
+  if(currentCamera==='VENICE2'){
+    groupRail.innerHTML=`<div class="venice2-pane-head"><span>${currentTab()?.title||''}</span><span class="venice2-page-no">1</span></div>`+
+      groups.map((g,i)=>`<button class="sony-group ${state.veniceGroupOpen&&i===state.group?'active':''}" data-group="${i}"><span class="group-name">${g.title}</span></button>`).join('');
+  }else{
+    groupRail.innerHTML=groups.map((g,i)=>`<button class="sony-group ${i===state.group?'active':''}" data-group="${i}"><span class="group-num">${i+1}</span><span class="group-name">${g.title}</span></button>`).join('');
+  }
   groupRail.querySelectorAll('[data-group]').forEach(btn=>btn.addEventListener('click',()=>selectGroup(+btn.dataset.group)));
 }
 function optionLabel(o){return typeof o==="string"?o:(o?.label??String(o??""))}
@@ -1065,8 +1057,16 @@ function renderItems(){
   const counterTotal=Math.max(1,groups.length);
   simCounter.textContent=`${Math.min(state.group+1,counterTotal)}/${counterTotal}`;
   simTitle.textContent=currentCamera==='VENICE2'
-    ? [currentTab()?.title,state.nodePath.length?currentNode()?.title:currentGroup()?.title].filter(Boolean).join(' / ')
+    ? (state.veniceGroupOpen?[currentTab()?.title,currentGroup()?.title].filter(Boolean).join(' / '):(currentTab()?.title||''))
     : (state.nodePath.length?currentNode().title:currentTab().title);
+
+  if(currentCamera==='VENICE2'&&!state.veniceGroupOpen){
+    itemPane.innerHTML='';
+    simBack.disabled=true;
+    simInfo.disabled=true;
+    breadcrumb.textContent=pathParts().slice(0,2).join(' → ');
+    return;
+  }
 
   if(state.settingScreen&&state.selected){
     const x=state.selected;
@@ -1083,18 +1083,19 @@ function renderItems(){
     itemPane.innerHTML=items.length?items.map((x,i)=>`<button class="sony-item ${state.selected===x?'selected':''}" data-item="${i}"><span class="sony-item-title">${x.title}</span><span class="sony-item-right">${x.type==='node'?'<span class="sony-sub-arrow">›</span>':''}</span></button>`).join(''):'<div class="sony-empty-items">No menu item.</div>';
     itemPane.querySelectorAll('[data-item]').forEach(btn=>btn.addEventListener('click',()=>selectItem(currentItems()[+btn.dataset.item])));
   }
-  simBack.disabled=!state.settingScreen&&state.nodePath.length===0;
+  simBack.disabled=currentCamera==='VENICE2'?!state.veniceGroupOpen:(!state.settingScreen&&state.nodePath.length===0);
   simInfo.disabled=!state.selected;
   breadcrumb.textContent=pathParts().join(' → ');
 }
 function render(){updateCameraChrome();renderTabs();renderGroups();renderItems()}
 
 function switchTab(i){
-  state.tab=i;state.group=0;state.nodePath=[];state.selected=null;state.settingScreen=false;state.infoOpen=false;
+  state.tab=i;state.group=0;state.nodePath=[];state.selected=null;state.settingScreen=false;state.infoOpen=false;state.veniceGroupOpen=false;
   hideGuide();render();
 }
 function selectGroup(i){
   state.group=i;state.nodePath=[];state.selected=null;state.settingScreen=false;state.infoOpen=false;
+  if(currentCamera==='VENICE2')state.veniceGroupOpen=true;
   hideGuide();render();
   if(currentGroup())showGuide(currentGroup());
 }
@@ -1111,10 +1112,11 @@ function selectItem(x){
 }
 function goBack(){
   if(state.settingScreen){state.settingScreen=false;render();return}
-  if(state.nodePath.length){state.nodePath.pop();state.selected=null;state.infoOpen=false;hideGuide();render();}
+  if(state.nodePath.length){state.nodePath.pop();state.selected=null;state.infoOpen=false;hideGuide();render();return}
+  if(currentCamera==='VENICE2'&&state.veniceGroupOpen){state.veniceGroupOpen=false;state.selected=null;state.infoOpen=false;hideGuide();render();}
 }
 function resetMenu(){
-  state.nodePath=[];state.selected=null;state.settingScreen=false;state.infoOpen=false;hideGuide();render();
+  state.nodePath=[];state.selected=null;state.settingScreen=false;state.infoOpen=false;state.veniceGroupOpen=false;hideGuide();render();
 }
 simBack.addEventListener('click',goBack);
 simMenu.addEventListener('click',resetMenu);
@@ -1218,7 +1220,7 @@ setTheme(localStorage.getItem('bos-fx3-theme')||'light');
 
 document.querySelector('[data-action="home"]').addEventListener('click',()=>switchTab(shootingIndex));
 render();
-if('serviceWorker'in navigator)navigator.serviceWorker.register('./sw.js?v=5.7').catch(()=>{});
+if('serviceWorker'in navigator)navigator.serviceWorker.register('./sw.js?v=5.8').catch(()=>{});
 
 const projectContactBtn=document.getElementById('projectContactBtn');
 const projectDialog=document.getElementById('projectDialog');
