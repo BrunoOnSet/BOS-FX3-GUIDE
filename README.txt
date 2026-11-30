@@ -1,4 +1,4 @@
-BOS — SIMULATEUR DE MENU V5.3
+BOS — SIMULATEUR DE MENU V5.4
 
 Application pédagogique Bruno OnSet pour l’entraînement aux menus Sony.
 
@@ -35,3 +35,7 @@ Projet indépendant, non affilié à Sony.
 
 - FX6 : ajout des pictogrammes du Full Menu recréés en SVG à partir de captures réelles de l’interface Sony.
 - Les 11 catégories principales disposent désormais de leur symbole propre : User, Shooting, Project, Paint/Look, TC/Media, Monitoring, Audio, Thumbnail, Technical, Network et Maintenance.
+
+- BURANO : ajout des pictogrammes du Full Menu recréés en SVG à partir du Full Menu visible dans le manuel Sony BURANO 3.0.
+- Les catégories User, Shooting, Project, Paint/Look, TC/Media, Monitoring, Audio, Clip Operations, Technical, Network et Maintenance disposent désormais de leur symbole dans la colonne principale.
+- Les catégories communes réutilisent la même famille de symboles Sony que la FX6 lorsqu’elle est identique ; Clip Operations possède son pictogramme dédié.
