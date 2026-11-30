@@ -394,10 +394,216 @@ const FX6_MENU=stampPaths([
   ],"Maintenance.")
 ],"FX6",sonySourceFX6);
 
+
+const sonySourceBURANO="https://pro.sony/support/res/manuals/5056/e3fd8db3224c8fac7a717358298feca7/50560981M.pdf";
+const sonySourceVENICE2="https://pro.sony/support/res/manuals/5037/380521b096766b82849287ab158a9c02/50372171M.pdf";
+const cineItems=(names,description="")=>names.map(name=>S(name,description||("Réglage Sony « "+name+" ».")));
+const cineGroup=(name,names,description="")=>N(name,cineItems(names),description||("Sous-menu "+name+"."));
+
+const BURANO_MENU=stampPaths([
+  T("User","star",[cineGroup("User Menu",["Focus","Auto Exposure","Noise Suppression","Image Stabilization","Rec Format","Assignable Button","Multi Function Dial","All File","User File","Base Look","Clip Name Format","Format Media","De-Squeeze","Marker","LCD Monitor Setting","Peaking","Zebra","Menu Settings","Lens","APR"],"Menu User configuré d’usine ; jusqu’à 20 éléments peuvent être enregistrés.")],"Menu utilisateur."),
+  T("Edit User","gear",[cineGroup("Edit User",["Add Item","Customize Reset","Delete","Move","Edit Sub Item"],"Édition du menu User.")],"Édition du menu User."),
+  T("Shooting","camera",[
+    cineGroup("ISO/Gain/EI",["Mode","ISO/Gain","Exposure Index","Shockless Gain","Base Sensitivity","Base ISO"],"Réglages de gain, sensibilité et EI."),
+    cineGroup("ND Filter",["Display Mode"],"Réglages du filtre ND."),
+    cineGroup("Shutter",["Mode","Shutter Speed On/Off","Shutter Speed","Shutter Angle","ECS On/Off","ECS Frequency"],"Réglages d’obturateur."),
+    cineGroup("Iris",["Bokeh Control"],"Réglages d’iris."),
+    cineGroup("Auto Exposure",["Level","Mode","Speed","Auto ND Filter","AGC","AGC Limit","AGC Point","Auto Shutter","A.SHT Limit","A.SHT Point","Auto Iris","Clip High light","Detect Window","Detect Window Indication","Custom Width","Custom Height","Custom H Position","Custom V Position"],"Réglages d’exposition automatique."),
+    cineGroup("White",["White Select","Auto White Balance","ATW","Color Temp","Tint","R Gain","B Gain","Set to Preset Value"],"Balance des blancs."),
+    cineGroup("White Setting",["Shockless White","ATW Speed"],"Comportement de la balance des blancs."),
+    cineGroup("Focus",["AF Transition Speed","AF Subj. Shift Sens.","Focus Area","Subject Recognition AF","Touch Function in MF","Multi Selector Function","Pointer Color","Pointer Border","AF Assist"],"Réglages autofocus."),
+    cineGroup("S&Q Motion",["Setting","Frame Rate"],"Slow & Quick Motion."),
+    cineGroup("LUT On/Off",["❶ SDI/HDMI","❶ SDI","❷ LCD/Proxy/Stream","❷ LCD/HDMI/Px/Stream"],"Activation LUT par sortie."),
+    cineGroup("Noise Suppression",["Setting(Custom)","Level(Custom)","Setting(Cine EI)","Level(Cine EI)"],"Réduction de bruit."),
+    cineGroup("Flicker Reduce",["Mode","Frequency"],"Réduction du scintillement."),
+    cineGroup("Image Stabilization",["SteadyShot","PL Stabilization","Stabilization Adjustment","Focal Length"],"Stabilisation d’image.")
+  ],"Réglages de prise de vue."),
+  T("Project","home",[
+    cineGroup("Base Setting",["Shooting Mode","Target Display"],"Réglages de base du projet."),
+    cineGroup("Rec Format",["Frequency","Imager Scan Mode","Codec","Video Format"],"Format d’enregistrement."),
+    cineGroup("Cine EI Setting",["Color Gamut","Embed LUT File"],"Réglages Cine EI."),
+    cineGroup("HDR Setting",["LCD Monitor SDR Preview","SDR Gain"],"Réglages HDR."),
+    cineGroup("Simul Rec",["Setting"],"Enregistrement simultané."),
+    cineGroup("Proxy Rec",["Setting","Audio Channel"],"Enregistrement proxy."),
+    cineGroup("Interval Rec",["Setting","Interval Time","Number of Frames","Pre-Lighting"],"Enregistrement intervalle."),
+    cineGroup("Picture Cache Rec",["Setting","Cache Size","Cache Rec Time"],"Cache d’enregistrement."),
+    cineGroup("SDI/HDMI Rec Control",["Setting"],"Contrôle REC SDI/HDMI."),
+    cineGroup("Assignable Button",["<1>","<2>","<3>","<4>","<5>","<6>","<7>","<8>","<9>","<10>","<11>","Focus Hold Button"],"Boutons assignables."),
+    cineGroup("Assignable Dial",["Grip/Remote Dial","Grip Dial Direction"],"Molette assignable."),
+    cineGroup("Multi Function Dial",["Default Function"],"Molette multifonction."),
+    cineGroup("User File",["Load from UTILITY SD","Save to UTILITY SD","File ID","Load Customize Data","Load White Data"],"Fichier utilisateur."),
+    cineGroup("All File",["Load from UTILITY SD","Load from Cloud(Private)","Load from Cloud(Share)","Save to UTILITY SD","Save to Cloud(Private)","Save to Cloud(Share)","File ID","Load Network Data"],"Fichier de configuration complet.")
+  ],"Réglages de projet."),
+  T("Paint/Look","sun",[
+    cineGroup("Scene File",["Recall","Store","Delete","Preset Recall"],"Fichiers de scène."),
+    cineGroup("Base Look",["Select","Delete","Delete All","Import from Utility SD","Import from Cloud(Private)","Import from Cloud(Share)","Input","Output","AE Level Offset"],"Base Look / LUT."),
+    cineGroup("Reset Paint Settings",["Reset without Base Look"],"Réinitialisation Paint/Look."),
+    cineGroup("Black",["Master Black","R Black","B Black"],"Niveau de noir."),
+    cineGroup("Knee",["Setting","Auto Knee","Point","Slope"],"Knee."),
+    cineGroup("Detail",["Setting","Level","H/V Ratio","B/W Balance","Limit","Crispening","High Light Detail"],"Détail."),
+    cineGroup("Matrix",["User Matrix","Saturation","User Matrix Level","User Matrix Phase","User Matrix R-G","User Matrix R-B","User Matrix G-R","User Matrix G-B","User Matrix B-R","User Matrix B-G"],"Matrice couleur."),
+    cineGroup("Multi Matrix",["Setting","Area Indication","Area Indication Control","Reset","Axis","Hue","Saturation"],"Multi Matrix.")
+  ],"Qualité d’image."),
+  T("TC/Media","play",[
+    cineGroup("Timecode",["Mode","Run","Setting","Reset","TC Format"],"Timecode."),
+    cineGroup("TC Display",["Display Select"],"Affichage timecode."),
+    cineGroup("Users Bit",["Mode","Setting"],"User bits."),
+    cineGroup("HDMI TC Out",["Setting"],"Sortie TC HDMI."),
+    cineGroup("Genlock",["Reference Lock Type","Sync Shift","Sync Shift Value"],"Genlock."),
+    cineGroup("Clip Name Format",["Camera ID","Reel Number","Camera Position","XAVC Root Folder Name"],"Nommage des clips."),
+    cineGroup("Update Media",["Media(A)","Media(B)"],"Mise à jour média."),
+    cineGroup("Format Media",["Media(A)","Media(B)","Utility SD"],"Formatage média.")
+  ],"Timecode et médias."),
+  T("Monitoring","focus",[
+    cineGroup("Output Format",["SDI1","SDI2","HDMI","REF"],"Formats de sortie."),
+    cineGroup("De-Squeeze",["Ratio","SDI (Monitor FHD)","HDMI (FHD Output)","LCD Monitor"],"Désanamorphose."),
+    cineGroup("Output Display",["SDI","HDMI"],"Affichage sur sorties."),
+    cineGroup("Display On/Off",["Focus Mode","Focus Position","Network Status","File Transfer Status","Rec/Play Status","SDI/HDMI Rec Control","Tally","Battery Remain","Zoom Position","Image Stabilization","Media Status","Lens Info","Look Name","UWP RF Level","Focus Area Indicator","Subject Recognition Frame","Tracking AF Pointer","Clip Name","Video Level Warning","Timecode","Gamma Display Assist","Video Signal Monitor","Imager Scan Mode","Frame Rate","Rec Format","Rec Look","Level Gauge","Audio Level Meter","Auto Exposure Mode","Auto Exposure Level","ND Filter","Iris","ISO/Gain/EI","Base ISO/Sensitivity","Shutter"],"Éléments d’affichage."),
+    cineGroup("Marker",["Setting","Color","Center Marker","Safety Zone","Safety Area","Aspect Marker","Aspect Mask","Aspect Safety Zone","Aspect Safety Area","Aspect Select","Custom Aspect Ratio","Guide Frame","100% Marker","User Box","User Box Width","User Box Height","User Box H Position","User Box V Position"],"Marqueurs."),
+    cineGroup("LCD Monitor Setting",["Brightness","Color Mode"],"Réglages écran LCD."),
+    cineGroup("Gamma Display Assist",["Setting"],"Assistance d’affichage gamma."),
+    cineGroup("Peaking",["Setting","Type","Normal Peaking Level","Color Peaking Level","Color","Color Edge Type"],"Peaking."),
+    cineGroup("Zebra",["Setting","Zebra1 Level","Zebra1 Aperture Level","Zebra2 Level"],"Zebra."),
+    cineGroup("Focus Magnifier",["Focus Mag Button Target"],"Loupe de mise au point.")
+  ],"Monitoring."),
+  T("Audio","network",[
+    cineGroup("Audio Input",["CH1 Input Select","CH2 Input Select","CH3 Input Select","CH4 Input Select","INPUT1 MIC Reference","INPUT2 MIC Reference","Line Input Reference","Reference Level","CH1 Wind Filter","CH2 Wind Filter","CH3 Wind Filter","CH4 Wind Filter","CH3 Level Control","CH4 Level Control","CH3 Input Level","CH4 Input Level","Audio Input Level","Limiter Mode","CH1&2 AGC Mode","CH3&4 AGC Mode","AGC Spec","1kHz Tone on Color Bars","CH1 Level","CH2 Level","CH3 Level","CH4 Level"],"Entrées audio."),
+    cineGroup("Audio Output",["Monitor CH","Volume","Headphone Out","Alarm Level","HDMI Output CH","SDI Out CH (Monitor FHD)"],"Sorties audio.")
+  ],"Audio."),
+  T("Clip Operations","play",[
+    cineGroup("Display Clip Properties",["Display Clip Properties"],"Propriétés du clip."),
+    cineGroup("Set Clip Flag",["Add OK","Add NG","Add KEEP","Delete Clip Flag"],"Drapeaux de clip."),
+    cineGroup("Lock/Unlock Clip",["Select Clip","Lock All Clips","Unlock All Clips"],"Verrouillage clips."),
+    cineGroup("Transfer Clip",["Select Clip","All Clips"],"Transfert de clips."),
+    cineGroup("Transfer Clip (Proxy)",["Select Clip","All Clips"],"Transfert proxy."),
+    cineGroup("Filter Clips",["OK","NG","KEEP","None","All"],"Filtrage clips."),
+    cineGroup("Customize View",["Clips Caption"],"Personnalisation de la vue.")
+  ],"Opérations sur les clips."),
+  T("Technical","gear",[
+    cineGroup("Color Bars",["Setting","Type"],"Barres couleur."),
+    cineGroup("ND Dial",["CLEAR with Dial"],"Molette ND."),
+    cineGroup("Rec/Tally",["Rec/Tally Lamp","Tally Control","Rec Start/Stop Beep"],"REC / tally."),
+    cineGroup("LOCK Switch Settings",["with Rec Button","with Hand Grip Remote","with LCD Monitor"],"Réglages du verrouillage."),
+    cineGroup("Touch Operation",["Setting"],"Opérations tactiles."),
+    cineGroup("Rec Review",["Setting"],"Rec Review."),
+    cineGroup("Zoom",["Zoom Type"],"Zoom."),
+    cineGroup("Handle Zoom",["Setting","High","Low"],"Zoom poignée."),
+    cineGroup("Menu Settings",["User Menu Only","User Menu with Lock"],"Réglages menu."),
+    cineGroup("Menu Page On/Off",["Project","Audio","Monitoring","Assignable Button","Information","Media","Network","File Transfer"],"Pages de menu visibles."),
+    cineGroup("RCP",["CNS Mode"],"Remote Control Panel."),
+    cineGroup("Fan Control",["Setting"],"Ventilateur."),
+    cineGroup("Lens",["PL-Mt Interface Position","PL-Mt Voltage","Zoom Ring Direction","Shading Compensation","Chroma Aberration Comp.","Distortion Comp.","Breathing Compensation","Distance Display","Zoom Position Display"],"Objectif."),
+    cineGroup("Video Light Set",["Video Light Set"],"Lampe vidéo."),
+    cineGroup("APR",["APR"],"Automatic Pixel Restoration."),
+    cineGroup("Camera Battery Alarm",["Near End:Info Battery","End:Info Battery","Near End:Sony Battery","End:Sony Battery","Near End:Other Battery","End:Other Battery","Detected Battery"],"Alarmes batterie."),
+    cineGroup("Camera DC IN Alarm",["DC Low Voltage1","DC Low Voltage2"],"Alarmes alimentation DC.")
+  ],"Réglages techniques."),
+  T("Network","network",[
+    cineGroup("Network Setup",["Setup for Mobile App","User Name","Input Password","Generate Password","Show Authentication","LAN Type Select"],"Configuration réseau."),
+    cineGroup("Wireless LAN",["WPS","MAC Address"],"LAN sans fil."),
+    cineGroup("AP Mode Settings",["Channel","Channel Bandwidth(5GHz)","Camera SSID & Password","Regenerate Password","IP Address","Subnet Mask"],"Mode point d’accès."),
+    cineGroup("ST Mode Settings",["Camera Remote Control","Connected Network","SSID","Security","Password","DHCP","IP Address","Subnet Mask","Gateway","DNS Auto","Primary DNS Server","Secondary DNS Server","Scan Networks","Manual Register"],"Mode station."),
+    cineGroup("Wired LAN",["Camera Remote Control","Detail Settings","DHCP","IP Address","Subnet Mask","Gateway","DNS Auto","Primary DNS Server","Secondary DNS Server","MAC Address"],"LAN filaire."),
+    cineGroup("USB Tethering",["Setting","Camera Remote Control","Device Name","IP Address","Subnet Mask"],"Partage USB."),
+    cineGroup("File Transfer",["Auto Upload","Auto Upload (Proxy)","Default Upload Server","Clear Completed Jobs","Clear All Jobs","View Job List","Server Settings1/Server Settings2/Server Settings3"],"Transfert fichier."),
+    cineGroup("Network Reset",["Reset"],"Réinitialisation réseau.")
+  ],"Réseau."),
+  T("Maintenance","gear",[
+    cineGroup("Language",["Select"],"Langue."),
+    cineGroup("Clock Set",["Time Zone","Date Mode","12h/24h","Date","Time"],"Horloge."),
+    cineGroup("All Reset",["Reset","Reset without Network","Reset to Factory Defaults"],"Réinitialisation."),
+    cineGroup("Hours Meter",["Hours(System)","Hours(Reset)","Reset"],"Compteurs d’heures."),
+    cineGroup("Version",["Version Number","Version Up","Lens Version Number"],"Version firmware.")
+  ],"Maintenance.")
+],"BURANO",sonySourceBURANO);
+
+const VENICE2_MENU=stampPaths([
+  T("Shooting","camera",[
+    cineGroup("FPS",["Fixed/Variable Select","FPS Select"],"Cadence de prise de vue."),
+    cineGroup("Shutter",["Shutter Select","Step/Cont. Select","Add/Change Step","Delete Step"],"Obturateur électronique."),
+    cineGroup("Flicker Reduce",["Mode","Frequency"],"Réduction de scintillement."),
+    cineGroup("ND",["ND Position"],"Filtre ND."),
+    cineGroup("Exposure Index",["EI Select"],"Indice d’exposition."),
+    cineGroup("Gain",["Gain Select"],"Gain."),
+    cineGroup("White Balance",["Color Temp. Select","Add/Change Step","Delete Step","Auto White Balance","LED Wall Color Temp.","Light Blend"],"Balance des blancs."),
+    cineGroup("Look",["Category","Preset Look Select","User 3D LUT Select","ART Select","ART Information","ASC CDL Process","ASC CDL Select","ASC CDL Information"],"Look d’image."),
+    cineGroup("Look File",["Load User 3D LUT","Reset User 3D LUT","Reset All User 3D LUTs","Load ART","Reset ART","Reset All ARTs","Load ASC CDL","Reset ASC CDL","Reset All ASC CDLs"],"Gestion des fichiers de look."),
+    cineGroup("LUT Select",["SDI 1/2","SDI 3/4","Monitor","HDMI","VF LUT or VF/Monitor LUT","ProRes","SDR Gain"],"LUT par sortie.")
+  ],"Réglages de prise de vue."),
+  T("Project","home",[
+    cineGroup("Basic Setting",["Imager Mode","Project Frame Rate","Input Color Space","Recording Format","Base ISO","Anamo. De-Squeeze","Zoom to Fit"],"Réglages fondamentaux du projet."),
+    cineGroup("Assignable Button",["<1>","<2>","<3>","<4>","<5>","<6>","<7>","<VF A>","<VF B>","<VF C>","<User 1>","<User 2>","<User 3>","<User 4>","<User 5>"],"Boutons assignables."),
+    cineGroup("Special Recording",["Cache Rec Select","Max Cache Rec Duration"],"Enregistrement spécial."),
+    cineGroup("All File(Cam Setup)",["Load SD Card","Save SD Card","File ID","Load Network Data","Format SD Card"],"Fichier All / configuration caméra."),
+    cineGroup("Scene File",["Recall Internal Memory","Store Internal Memory","Load SD Card","Save SD Card","File ID"],"Fichiers de scène."),
+    cineGroup("User Gamma",["Current Settings","Load SD Card","Reset"],"Gamma utilisateur.")
+  ],"Réglages de projet."),
+  T("TC/Media","play",[
+    cineGroup("Timecode",["Mode","Manual Setting","Reset","TC Format","TC Source","Time Data Display"],"Timecode."),
+    cineGroup("Genlock",["Input Source","Reference Lock Type","Sync Shift"],"Genlock."),
+    cineGroup("Clip Name Format",["Camera ID","Reel Number","Camera Position","Double Digit Camera ID"],"Nommage des clips."),
+    cineGroup("Format Media",["AXS Slot A","AXS Slot B","SD Card"],"Formatage média.")
+  ],"Timecode et média."),
+  T("Monitoring","focus",[
+    cineGroup("Output Format",["SDI 1/2","SDI 3/4","Monitor","HDMI","3G SDI 1/2/3/4 Output","Monitor Out Source"],"Formats de sortie."),
+    cineGroup("Output Display",["Flip Image","Audio/Video Delay","Monitor Magnifier Mode","Monitor Magnifier Ratio"],"Affichage des sorties."),
+    cineGroup("VF Display",["VF LUT or VF/Monitor LUT","Overlay","Frame Line","VF Magnifier Mode","VF Magnifier Ratio","Color","SDR Gain"],"Affichage viseur."),
+    cineGroup("VF Function",["Double Speed Scan","Peaking","VF/Moni Peaking Level","Peaking Frequency","Assign<VF A>","Assign<VF B>","Assign<VF C>","Zebra","Zebra Select","Zebra1 Level","Zebra1 Aperture Level","Zebra2 Level"],"Fonctions viseur."),
+    cineGroup("Overlays/Frame Line",["VF or VF/Moni","SDI 1/2","SDI 3/4","Monitor","HDMI","Overlay A/B Setup","Frame Line A/B Setup"],"Overlays et frame lines."),
+    cineGroup("Frame Line Setup",["Color","Brightness Level","Transparency Level","Center Marker","Aspect Ratio","Aspect Ratio Type","Surround View Type","Mask Level","Safety Zone","Aspect Safety Zone","Frame Line on Playback"],"Configuration frame lines."),
+    cineGroup("User Frame Line 1",["Select","Select User File","Color","Preset Aspect Ratio","Scaling","Preset Aspect Ratio Type","Aspect Ratio(Pixels)","Width","Height","H Position","V Position","Variable Aspect Type"],"User Frame Line 1."),
+    cineGroup("User Frame Line 2",["Select","Select User File","Color","Preset Aspect Ratio","Scaling","Preset Aspect Ratio Type","Aspect Ratio(Pixels)","Width","Height","H Position","V Position","Variable Aspect Type"],"User Frame Line 2."),
+    cineGroup("Load User Frame Line",["View File List","Load SD Card","Reset"],"Chargement frame line.")
+  ],"Monitoring."),
+  T("Audio","network",[
+    cineGroup("Audio Input",["Internal Mic Select","XLR Audio L Select","XLR Audio R Select","XLR Audio L Level","XLR Audio R Level","XLR Mic Reference"],"Entrées audio."),
+    cineGroup("Audio Monitor",["Monitor CH","Monitor Level"],"Monitoring audio."),
+    cineGroup("Audio Configuration",["Alarm Level","Input Limiter Mode","AGC Level","AGC Mono/Stereo","MIC Input Mono/Stereo","Phantom Power +48V","Monitor Output CH Pair","Headphone Mono/ST"],"Configuration audio.")
+  ],"Audio."),
+  T("Paint","sun",[
+    cineGroup("Black",["Master Black","R Black","B Black"],"Black."),
+    cineGroup("Flare",["Setting","Master Flare","R Flare","G Flare","B Flare"],"Flare."),
+    cineGroup("Gamma",["Setting","Gamma Category","Gamma Select"],"Gamma."),
+    cineGroup("Black Gamma",["Setting","Range","Master Black Gamma"],"Black gamma."),
+    cineGroup("Saturation",["Setting","Level"],"Saturation."),
+    cineGroup("Knee",["Setting","Point","Slope"],"Knee."),
+    cineGroup("White Clip",["Setting","Level"],"White clip."),
+    cineGroup("Detail",["Setting","Level","H/V Ratio","Crispening","Level Depend","Level Depend Level","Frequency","Knee Aperture","Knee Aperture Level","Limit","White Limit","Black Limit"],"Detail."),
+    cineGroup("Skin Detail",["Setting","Skin Gate","Natural Skin Detail","Zoom Link","Channel Switch","CH1 Detail Settings","CH2 Detail Settings","CH3 Detail Settings"],"Skin detail."),
+    cineGroup("Matrix",["Setting","User Matrix","User Matrix R-G","User Matrix R-B","User Matrix G-R","User Matrix G-B","User Matrix B-R","User Matrix B-G"],"Matrix."),
+    cineGroup("Multi Matrix",["Setting","Area Indication","Reset","Axis","Hue","Saturation"],"Multi Matrix.")
+  ],"Paint."),
+  T("Technical","gear",[
+    cineGroup("System Configuration",["Fan Control","Shutter Mode","SDI Rec Remote Trigger","Level Gauge Select","Level Gauge Adjust","Level Gauge Reset","3620XS Lev. Gauge Adj.","3620XS Lev. Gauge Rst.","3621XS Lev. Gauge Adj.","3621XS Lev. Gauge Rst."],"Configuration système."),
+    cineGroup("Lens Configuration",["PL Lens Data Input","PL-Mt Interface Position","PL-Mt Voltage","Focus Distance Format","Lens 12pin","E-Mount Shading Comp.","E-Mt Chro. Aber. Comp."],"Configuration objectif."),
+    cineGroup("Auto Pixel Restore",["Auto Pixel Restoration","Reset"],"Restauration automatique des pixels."),
+    cineGroup("Authentication",["User Name","Password"],"Authentification."),
+    cineGroup("Network",["Setting","LAN","Wireless"],"Réseau."),
+    cineGroup("Alerts & Tally",["Rec Light","Rec Start/Stop Beep","Media Near Full Alarm"],"Alertes et tally."),
+    cineGroup("Batt./Voltage Alarm",["Near End:Info Battery","End:Info Battery","Near End:Sony Battery","End:Sony Battery","Near End:Other Battery","End:Other Battery","Detected Battery","DC Low Voltage1","DC Low Voltage2","DC(24V) Low Voltage1","DC(24V) Low Voltage2"],"Alertes batterie/tension."),
+    cineGroup("Panel Control",["Brightness level","Lock Operator Side","Lock Assistant Side"],"Commandes panneau."),
+    cineGroup("Exposure Assist",["Type","EL Zone Color Scale","Level","Red","Red Upper Limit","Red Lower Limit","Yellow","Yellow Upper Limit","Yellow Lower Limit","Orange","Orange Upper Limit","Orange Lower Limit","Pink","Pink Upper Limit","Pink Lower Limit","Light Pink","Light Pink Upper Limit","Light Pink Lower Limit","Cyan","Cyan Upper Limit","Cyan Lower Limit","Green","Green Upper Limit","Green Lower Limit","Light Blue","Light Blue Upper Limit","Light Blue Lower Limit","Blue","Blue Upper Limit","Blue Lower Limit","Purple","Purple Upper Limit","Purple Lower Limit","Reset"],"Assistance d’exposition / EL Zone."),
+    cineGroup("Test Signals",["Color Bars","Color Bar Type","1kHz Tone on Color Bars","Test Saw","Test Saw Type"],"Signaux de test."),
+    cineGroup("Special Configuration",["RM/RCP Paint Control","RM/RCP Shutter Control","RM/RCP WB Control","In-Camera VFX Mode","Moiré Alert Display","NR(4K 17:9/16:9)","SD HDMI","360° Shutter Setting"],"Configuration spéciale.")
+  ],"Réglages techniques."),
+  T("Maintenance","gear",[
+    cineGroup("Language",["Select"],"Langue."),
+    cineGroup("Clock Set",["Time Zone","Date Mode","Date","Time"],"Horloge."),
+    cineGroup("Hours Meter",["Hours (System)","Hours (Resettable)","Reset"],"Compteurs d’heures."),
+    cineGroup("Reset to Default",["Reset"],"Réinitialisation réglages."),
+    cineGroup("Network Reset",["Reset"],"Réinitialisation réseau."),
+    cineGroup("Factory Reset",["Reset"],"Réinitialisation usine."),
+    cineGroup("License Options",["Install: xxx","Anamorphic","Full-Frame","Unique Device ID"],"Options de licence."),
+    cineGroup("Firmware",["Version","Firmware Update"],"Firmware.")
+  ],"Maintenance.")
+],"VENICE 2",sonySourceVENICE2);
+
 const CAMERA_META={
   FX3:{label:"FX3",firmware:"7.02",menu:FX3_MENU,visual:"alpha"},
   FX30:{label:"FX30",firmware:"6.01",menu:FX30_MENU,visual:"alpha"},
-  FX6:{label:"FX6",firmware:"6.02",menu:FX6_MENU,visual:"pro"}
+  FX6:{label:"FX6",firmware:"6.02",menu:FX6_MENU,visual:"pro"},
+  BURANO:{label:"BURANO",firmware:"3.00",menu:BURANO_MENU,visual:"cinealta"},
+  VENICE2:{label:"VENICE 2",firmware:"5.00",menu:VENICE2_MENU,visual:"cinealta"}
 };
 let currentCamera=localStorage.getItem("bos-menu-camera")||"FX3";
 if(!CAMERA_META[currentCamera])currentCamera="FX3";
@@ -416,7 +622,7 @@ function currentGroup(){return topGroups()[Math.min(state.group,Math.max(0,topGr
 function currentNode(){return state.nodePath.length?state.nodePath[state.nodePath.length-1]:currentGroup()}
 function currentItems(){return currentNode()?.children||[]}
 function pathParts(){
-  const parts=[currentCamera==="FX6"?"FULL MENU":"MENU",currentTab()?.title];
+  const parts=[CAMERA_META[currentCamera].visual==="alpha"?"MENU":"FULL MENU",currentTab()?.title];
   if(currentGroup())parts.push(currentGroup().title);
   for(const n of state.nodePath)if(n!==currentGroup())parts.push(n.title);
   if(state.selected)parts.push(state.selected.title);
@@ -433,7 +639,11 @@ function updateCameraChrome(){
   if(fw)fw.textContent=currentCamera+' · FW '+meta.firmware;
   if(cameraName)cameraName.textContent=currentCamera;
   document.querySelectorAll('[data-camera]').forEach(b=>b.classList.toggle('active',b.dataset.camera===currentCamera));
-  document.querySelector('.sony-screen')?.classList.toggle('fx6-mode',currentCamera==='FX6');
+  const screen=document.querySelector('.sony-screen');
+  screen?.classList.toggle('fx6-mode',currentCamera==='FX6');
+  screen?.classList.toggle('cinealta-mode',CAMERA_META[currentCamera].visual==='cinealta');
+  screen?.classList.toggle('burano-mode',currentCamera==='BURANO');
+  screen?.classList.toggle('venice2-mode',currentCamera==='VENICE2');
 }
 function switchCamera(name){
   if(!CAMERA_META[name])return;
@@ -451,8 +661,8 @@ function switchCamera(name){
 document.querySelectorAll('[data-camera]').forEach(btn=>btn.addEventListener('click',()=>switchCamera(btn.dataset.camera)));
 
 function renderTabs(){
-  tabRail.innerHTML=MENU.map((tab,i)=>currentCamera==='FX6'
-    ? `<button class="sony-tab fx6-tab ${i===state.tab?'active':''}" data-tab="${i}" data-tab-title="${tab.title}" title="${tab.title}"><span class="fx6-tab-label">${tab.title}</span></button>`
+  tabRail.innerHTML=MENU.map((tab,i)=>(currentCamera==='FX6'||CAMERA_META[currentCamera].visual==='cinealta')
+    ? `<button class="sony-tab fx6-tab cinealta-tab ${i===state.tab?'active':''}" data-tab="${i}" data-tab-title="${tab.title}" title="${tab.title}"><span class="fx6-tab-label">${tab.title}</span></button>`
     : `<button class="sony-tab ${i===state.tab?'active':''}" data-tab="${i}" data-tab-title="${tab.title}" title="${tab.title}" style="background:${TAB_COLORS[tab.title]||'#444'}">${iconForTab(tab)}</button>`).join('');
   tabRail.querySelectorAll('[data-tab]').forEach(btn=>btn.addEventListener('click',()=>switchTab(+btn.dataset.tab)));
 }
@@ -589,7 +799,7 @@ setTheme(localStorage.getItem('bos-fx3-theme')||'light');
 
 document.querySelector('[data-action="home"]').addEventListener('click',()=>switchTab(shootingIndex));
 render();
-if('serviceWorker'in navigator)navigator.serviceWorker.register('./sw.js?v=4.0').catch(()=>{});
+if('serviceWorker'in navigator)navigator.serviceWorker.register('./sw.js?v=5.0').catch(()=>{});
 
 const projectContactBtn=document.getElementById('projectContactBtn');
 const projectDialog=document.getElementById('projectDialog');
