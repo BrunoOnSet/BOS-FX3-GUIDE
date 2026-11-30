@@ -1744,3 +1744,249 @@ html[data-theme="dark"] .project-email-btn{background:#7FA7B0;border-color:#7FA7
     height:16px;
   }
 }
+
+
+/* ===== VENICE 2 6K — EXACT FULL MENU STRUCTURE FROM SONY SIMULATOR V5.8 ===== */
+.sony-screen.venice2-mode{
+  --venice2-accent:#f6a600;
+  --venice2-icon-cut:#272727;
+  background:#1b1b1b;
+}
+.sony-screen.venice2-mode .sony-header{
+  display:none;
+}
+.sony-screen.venice2-mode .sony-body{
+  display:grid;
+  grid-template-columns:47% 53%;
+  grid-template-rows:1fr;
+  min-height:340px;
+  max-height:340px;
+  background:#242424;
+}
+.sony-screen.venice2-mode .sony-tabs{
+  grid-column:1;
+  grid-row:1;
+  width:auto;
+  min-width:0;
+  background:#282828;
+  border-right:2px solid #111;
+  overflow:hidden;
+  padding:0;
+}
+.sony-screen.venice2-mode .sony-tab.venice2-tab{
+  width:100%;
+  min-width:0;
+  height:47px;
+  min-height:47px;
+  display:grid;
+  grid-template-columns:43px minmax(0,1fr);
+  align-items:center;
+  justify-content:stretch;
+  padding:0 10px 0 6px;
+  border:0;
+  border-bottom:0;
+  background:#282828!important;
+  color:#f2f2f2;
+  text-align:left;
+}
+.sony-screen.venice2-mode .sony-tab.venice2-tab:hover:not(.active){
+  background:#303030!important;
+}
+.sony-screen.venice2-mode .sony-tab.venice2-tab.active{
+  --venice2-icon-cut:#171717;
+  background:var(--venice2-accent)!important;
+  color:#090909;
+}
+.sony-screen.venice2-mode .venice2-menu-icon{
+  width:34px;
+  height:30px;
+  display:grid;
+  place-items:center;
+  color:currentColor;
+}
+.sony-screen.venice2-mode .venice2-menu-icon svg{
+  width:30px;
+  height:26px;
+  display:block;
+}
+.sony-screen.venice2-mode .venice2-tab-label{
+  display:block;
+  min-width:0;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+  font-size:19px;
+  line-height:1;
+  font-weight:400;
+  color:currentColor;
+}
+.sony-screen.venice2-mode .sony-groups,
+.sony-screen.venice2-mode .sony-items{
+  grid-column:2;
+  grid-row:1;
+  min-width:0;
+  background:#282828;
+  border:0;
+  overflow-y:auto;
+}
+.sony-screen.venice2-mode .sony-groups{
+  display:block;
+}
+.sony-screen.venice2-mode .sony-items{
+  display:none;
+}
+.sony-screen.venice2-mode.venice2-detail-open .sony-groups{
+  display:none;
+}
+.sony-screen.venice2-mode.venice2-detail-open .sony-items{
+  display:block;
+}
+.sony-screen.venice2-mode .venice2-pane-head{
+  height:30px;
+  min-height:30px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:0 6px 0 8px;
+  background:#6d6d6d;
+  color:#f4f4f4;
+  border-bottom:1px solid #1e1e1e;
+  font-size:15px;
+  line-height:1;
+}
+.sony-screen.venice2-mode .venice2-page-no{
+  min-width:24px;
+  height:20px;
+  display:grid;
+  place-items:center;
+  background:#ececec;
+  color:#333;
+  font-size:13px;
+}
+.sony-screen.venice2-mode .sony-group{
+  width:100%;
+  height:42px;
+  min-height:42px;
+  display:flex;
+  align-items:center;
+  padding:0 10px;
+  border:0;
+  border-bottom:0;
+  background:#282828;
+  color:#f1f1f1;
+  text-align:left;
+}
+.sony-screen.venice2-mode .sony-group:hover,
+.sony-screen.venice2-mode .sony-group.active{
+  background:#3a3a3a;
+  color:#fff;
+}
+.sony-screen.venice2-mode .group-name{
+  padding:0;
+  font-size:18px;
+  line-height:1;
+  font-weight:400;
+}
+.sony-screen.venice2-mode .sony-item{
+  height:42px;
+  min-height:42px;
+  padding:0 10px;
+  border:0;
+  background:#282828;
+  color:#f1f1f1;
+}
+.sony-screen.venice2-mode .sony-item-title{
+  font-size:17px;
+  font-weight:400;
+}
+.sony-screen.venice2-mode .sony-item:hover,
+.sony-screen.venice2-mode .sony-item.selected{
+  background:var(--venice2-accent);
+  color:#090909;
+}
+.sony-screen.venice2-mode .setting-titlebar{
+  height:30px;
+  min-height:30px;
+  padding:0 8px;
+  background:#6d6d6d;
+  color:#fff;
+  border:0;
+  font-size:15px;
+}
+.sony-screen.venice2-mode .sony-option,
+.sony-screen.venice2-mode .sony-option:first-of-type{
+  height:42px;
+  min-height:42px;
+  padding:0 10px;
+  border:0;
+  background:#282828;
+  color:#f1f1f1;
+  font-size:17px;
+}
+.sony-screen.venice2-mode .sony-option-btn:hover,
+.sony-screen.venice2-mode .sony-option-btn.selected-option{
+  background:var(--venice2-accent)!important;
+  color:#090909!important;
+}
+.sony-screen.venice2-mode .sony-footer{
+  display:none;
+}
+@media(max-width:700px){
+  .sony-screen.venice2-mode .sony-body{
+    min-height:300px;
+    max-height:300px;
+    grid-template-columns:48% 52%;
+  }
+  .sony-screen.venice2-mode .sony-tab.venice2-tab{
+    height:41px;
+    min-height:41px;
+    grid-template-columns:34px minmax(0,1fr);
+    padding-left:4px;
+  }
+  .sony-screen.venice2-mode .venice2-menu-icon{
+    width:28px;height:25px;
+  }
+  .sony-screen.venice2-mode .venice2-menu-icon svg{
+    width:25px;height:22px;
+  }
+  .sony-screen.venice2-mode .venice2-tab-label{
+    font-size:14px;
+  }
+  .sony-screen.venice2-mode .sony-group,
+  .sony-screen.venice2-mode .sony-item,
+  .sony-screen.venice2-mode .sony-option{
+    height:36px;
+    min-height:36px;
+  }
+  .sony-screen.venice2-mode .group-name,
+  .sony-screen.venice2-mode .sony-item-title,
+  .sony-screen.venice2-mode .sony-option{
+    font-size:13px;
+  }
+}
+@media(max-width:440px){
+  .sony-screen.venice2-mode .sony-body{
+    grid-template-columns:49% 51%;
+    min-height:270px;
+    max-height:270px;
+  }
+  .sony-screen.venice2-mode .sony-tab.venice2-tab{
+    height:37px;
+    min-height:37px;
+    grid-template-columns:29px minmax(0,1fr);
+  }
+  .sony-screen.venice2-mode .venice2-menu-icon{
+    width:24px;height:22px;
+  }
+  .sony-screen.venice2-mode .venice2-menu-icon svg{
+    width:21px;height:19px;
+  }
+  .sony-screen.venice2-mode .venice2-tab-label{
+    font-size:11px;
+  }
+  .sony-screen.venice2-mode .group-name,
+  .sony-screen.venice2-mode .sony-item-title,
+  .sony-screen.venice2-mode .sony-option{
+    font-size:10px;
+  }
+}
